@@ -1,0 +1,2230 @@
+<!DOCTYPE html>
+<html lang="en" data-zoom="100">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UNSPONSORED — Anti-Hype Body-Care Intelligence | Team 4 Unknown</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['var(--font-main)', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* =========================================================
+       DYNAMIC CSS CUSTOM PROPERTIES (CONTROLLED BY STUDIO)
+       ========================================================= */
+    :root {
+      --bg-canvas: #0D0D0D;
+      --bg-card: #16181B;
+      --bg-elevated: #1E2126;
+      --border-subtle: #2A2E33;
+      --text-primary: #F5F5F3;
+      --text-secondary: #A1A7AE;
+      --accent-lime: #BFFF38;
+      --accent-lime-text: #0D0D0D;
+      --accent-rust: #E06D5B;
+      --accent-safe-bg: rgba(191, 255, 56, 0.12);
+      --accent-rust-bg: rgba(224, 109, 91, 0.14);
+      --dot-color: #202327;
+      --dot-size: 24px;
+      --radius-card: 12px;
+      --card-pad: 20px;
+      --font-main: 'Space Grotesk', sans-serif;
+      --ui-zoom: 16px;
+    }
+
+    html {
+      font-size: var(--ui-zoom);
+    }
+
+    body {
+      background-color: var(--bg-canvas);
+      background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
+      background-size: var(--dot-size) var(--dot-size);
+      color: var(--text-primary);
+      font-family: var(--font-main);
+      transition: background-color 0.2s ease, color 0.2s ease;
+      overflow-x: hidden;
+    }
+
+    body.no-dots {
+      background-image: none;
+    }
+
+    .surface-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-card);
+      padding: var(--card-pad);
+    }
+
+    .surface-card-raw {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-card);
+    }
+
+    .surface-elevated {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: calc(var(--radius-card) * 0.75);
+    }
+
+    .btn-lime {
+      background-color: var(--accent-lime);
+      color: var(--accent-lime-text);
+      font-weight: 700;
+      border-radius: calc(var(--radius-card) * 0.75);
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+    .btn-lime:hover { opacity: 0.92; }
+    .btn-lime:active { transform: scale(0.98); }
+
+    .btn-outline {
+      background-color: transparent;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      border-radius: calc(var(--radius-card) * 0.75);
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .btn-outline:hover {
+      border-color: var(--accent-lime);
+      background-color: var(--bg-elevated);
+    }
+
+    .pill-safe {
+      background-color: var(--accent-safe-bg);
+      color: var(--accent-lime);
+      border: 1px solid var(--accent-lime);
+    }
+
+    .pill-danger {
+      background-color: var(--accent-rust-bg);
+      color: var(--accent-rust);
+      border: 1px solid var(--accent-rust);
+    }
+
+    .text-muted { color: var(--text-secondary); }
+    .text-lime { color: var(--accent-lime); }
+    .text-rust { color: var(--accent-rust); }
+    .border-subtle { border-color: var(--border-subtle); }
+
+    .input-field {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      border-radius: calc(var(--radius-card) * 0.65);
+    }
+    .input-field:focus {
+      outline: 2px solid var(--accent-lime);
+      outline-offset: 1px;
+    }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg-canvas); }
+    ::-webkit-scrollbar-thumb { background: var(--border-subtle); border-radius: 999px; }
+
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--accent-lime);
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-24 lg:pb-12">
+
+  <!-- =========================================================
+       STICKY TOP NAVIGATION BAR
+       ========================================================= -->
+  <header class="sticky top-0 z-40 backdrop-blur-md border-b border-subtle" style="background-color: color-mix(in srgb, var(--bg-canvas) 90%, transparent);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <!-- Brand Logo & Dynamic Tagline -->
+      <button onclick="switchTab('u1')" class="flex items-center gap-2.5 text-left shrink-0">
+        <div id="brand-monogram" class="w-9 h-9 rounded-lg flex items-center justify-center font-mono font-bold text-sm" style="background: var(--accent-lime); color: var(--accent-lime-text);">
+          UN
+        </div>
+        <div>
+          <div class="font-bold tracking-tight text-base sm:text-lg leading-none flex items-center gap-2">
+            <span id="brand-name-display">UNSPONSORED</span>
+            <span class="hidden md:inline-block font-mono text-[10px] px-1.5 py-0.5 rounded uppercase" style="background: var(--bg-elevated); color: var(--accent-lime); border: 1px solid var(--border-subtle);">0% PAID ADS</span>
+          </div>
+          <div id="brand-tagline-display" class="font-mono text-[11px] text-muted leading-tight mt-0.5 truncate max-w-[180px] sm:max-w-[260px]">
+            Zero Paid Hype. Pure Ingredient Truth.
+          </div>
+        </div>
+      </button>
+
+      <!-- Desktop Navigation Tabs (Dynamic Show/Hide) -->
+      <nav id="desktop-nav" class="hidden xl:flex items-center gap-1" aria-label="Primary Navigation">
+        <!-- Rendered by JS -->
+      </nav>
+
+      <!-- Right Controls: Quick Stats Pill + Customize Studio CTA -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button onclick="switchTab('u4')" class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-lg font-mono text-xs font-bold surface-elevated hover:opacity-90" title="Points & Budget Status">
+          <span><i class="fa-solid fa-bolt text-lime mr-1"></i><span id="header-points">145</span> PTS</span>
+          <span class="text-muted">|</span>
+          <span id="header-budget-pill" class="text-lime">₹0/₹800</span>
+        </button>
+        <button onclick="switchTab('studio')" id="studio-top-btn" class="btn-lime px-3.5 py-2 text-xs sm:text-sm flex items-center gap-2 shadow">
+          <i class="fa-solid fa-sliders"></i>
+          <span>Customize Studio</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       MAIN APPLICATION CONTAINER
+       ========================================================= -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 pt-6">
+
+    <!-- =======================================================
+         SCREEN U1: EXPLORE FEED
+         ======================================================= -->
+    <section id="view-u1" class="app-view space-y-6">
+      <!-- User Custom Widgets pinned to Top of Explore Feed -->
+      <div id="u1-pinned-widgets" class="grid grid-cols-1 md:grid-cols-2 gap-4 empty:hidden"></div>
+
+      <!-- Hero Banner -->
+      <div class="surface-card flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+        <div class="space-y-2 max-w-2xl">
+          <div class="flex flex-wrap items-center gap-2 font-mono text-xs">
+            <span class="pill-safe px-2 py-0.5 rounded font-bold">LIVE FORMULA ENGINE</span>
+            <span class="text-muted" id="u1-active-persona-chip">Active: P1 · Ashish · Cap ₹800</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">
+            Unbiased Body-Care Discovery. <span class="text-lime">Built Your Way.</span>
+          </h1>
+          <p class="text-sm text-muted">
+            Truth Scores are computed live from your custom weights in <button onclick="switchTab('studio')" class="text-lime underline font-semibold">Customize Studio</button>. Zero sponsored rankings, live shelf clash checks, and normalized <span id="u1-unit-indicator" class="font-mono">₹/ml</span> pricing.
+          </p>
+        </div>
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 shrink-0">
+          <button onclick="switchTab('u2')" class="btn-lime h-12 px-5 text-sm flex items-center justify-center gap-2">
+            <i class="fa-solid fa-barcode"></i> Scan INCI Label
+          </button>
+          <button onclick="switchTab('addons')" class="btn-outline h-12 px-4 text-sm font-semibold flex items-center justify-center gap-2">
+            <i class="fa-solid fa-puzzle-piece text-lime"></i> Add-Ons Hub
+          </button>
+        </div>
+      </div>
+
+      <!-- Hick's Law Top Filters -->
+      <div class="surface-card space-y-4">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+          <div class="md:col-span-4 relative">
+            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-muted text-sm"></i>
+            <input id="u1-search" type="text" placeholder="Search Minimalist, SPF, salicylic, dandruff..." oninput="renderCatalog()" class="w-full pl-10 pr-3 py-2.5 text-sm input-field" />
+          </div>
+          <div class="md:col-span-3">
+            <select id="u1-sort" onchange="renderCatalog()" class="w-full px-3 py-2.5 text-xs sm:text-sm font-mono input-field">
+              <option value="truth">Sort: Truth Score (High→Low)</option>
+              <option value="unit">Sort: Lowest Unit Price</option>
+              <option value="mrp">Sort: Lowest MRP</option>
+            </select>
+          </div>
+          <div class="md:col-span-2 flex items-center gap-1.5">
+            <button onclick="toggleUnitMode()" id="u1-unit-btn" class="btn-outline w-full py-2.5 px-2 text-xs font-mono font-bold">
+              ₹/ml
+            </button>
+          </div>
+          <div class="md:col-span-3">
+            <button id="u1-safe-only-btn" onclick="toggleSafeOnly()" class="w-full py-2.5 px-3 rounded-lg text-xs font-mono font-bold flex items-center justify-center gap-2 border transition">
+              <i class="fa-solid fa-shield-check"></i> Safe Only
+            </button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-subtle">
+          <div class="flex flex-wrap items-center gap-2" id="u1-category-pills"></div>
+          <div class="flex items-center gap-3 font-mono text-xs text-muted">
+            <span id="u1-result-count">Showing 12 products</span>
+            <button onclick="openStudioTab('catalog')" class="text-lime hover:underline">+ Add Product</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product Grid -->
+      <div id="u1-product-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- =======================================================
+         SCREEN U2: INCI SCANNER
+         ======================================================= -->
+    <section id="view-u2" class="app-view hidden space-y-6">
+      <div class="surface-card flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <div class="font-mono text-xs text-lime font-bold mb-1">U2 · REAL-TIME INCI PARSER · 40+ BUILT-IN + CUSTOM RULES</div>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">INCI Ingredient Scanner &amp; Truth Decoder</h2>
+          <p class="text-sm text-muted mt-1">Paste any raw INCI list. Automatically checks your custom ingredient rules, personal avoid list, and live AM/PM shelf clashes.</p>
+        </div>
+        <button onclick="openStudioTab('rules')" class="btn-outline h-11 px-4 text-xs sm:text-sm font-mono font-bold shrink-0">
+          <i class="fa-solid fa-plus text-lime mr-1.5"></i> Add Custom INCI Rule
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-5 surface-card space-y-4">
+          <div>
+            <label class="block font-mono text-xs font-bold text-muted mb-2 uppercase">5 One-Click Presets</label>
+            <div class="flex flex-wrap gap-2" id="u2-preset-buttons"></div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block font-mono text-xs text-muted mb-1">Product Name</label>
+              <input id="u2-name" type="text" class="w-full px-3 py-2 text-sm input-field" />
+            </div>
+            <div>
+              <label class="block font-mono text-xs text-muted mb-1">Category</label>
+              <select id="u2-category" class="w-full px-3 py-2 text-sm input-field">
+                <option value="Skincare">Skincare</option>
+                <option value="Haircare">Haircare</option>
+                <option value="Sun Care">Sun Care</option>
+                <option value="Grooming">Grooming</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block font-mono text-xs text-muted mb-1">MRP (₹)</label>
+              <input id="u2-mrp" type="number" value="449" min="50" class="w-full px-3 py-2 text-sm font-mono input-field" />
+            </div>
+            <div>
+              <label class="block font-mono text-xs text-muted mb-1">Pack Size (ml)</label>
+              <input id="u2-ml" type="number" value="30" min="5" class="w-full px-3 py-2 text-sm font-mono input-field" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block font-mono text-xs text-muted mb-1">Raw INCI Ingredient List (comma-separated)</label>
+            <textarea id="u2-inci-input" rows="5" class="w-full p-3 text-xs font-mono input-field"></textarea>
+          </div>
+
+          <button onclick="runInciScanner(true)" class="btn-lime w-full h-12 text-sm flex items-center justify-center gap-2">
+            <i class="fa-solid fa-flask"></i> Analyze INCI &amp; Check Clashes (+25 pts)
+          </button>
+        </div>
+
+        <!-- Miller's Law 5-Card Output -->
+        <div class="lg:col-span-7 space-y-4" id="u2-results-panel"></div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         SCREEN U3: CLASH & ROUTINE BUILDER
+         ======================================================= -->
+    <section id="view-u3" class="app-view hidden space-y-6">
+      <div class="surface-card flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div>
+          <div class="font-mono text-xs text-lime font-bold mb-1">U3 · REAL-TIME CHEMICAL CLASH ENGINE + CUSTOM RULES</div>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">AM/PM Routine Builder &amp; Clash Matrix</h2>
+          <p class="text-sm text-muted mt-1">Move products between AM &amp; PM, resolve active conflicts automatically, and track monthly budget against your cap.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="autoFixRoutine()" class="btn-lime h-11 px-4 text-xs sm:text-sm flex items-center gap-2">
+            <i class="fa-solid fa-wand-magic-sparkles"></i> Auto-Fix Routine (+40 pts)
+          </button>
+          <button onclick="openStudioTab('rules')" class="btn-outline h-11 px-4 text-xs sm:text-sm font-mono">
+            + Custom Clash Rule
+          </button>
+        </div>
+      </div>
+
+      <div id="u3-budget-card" class="surface-card space-y-3"></div>
+      <div id="u3-clash-alerts" class="space-y-3"></div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="surface-card space-y-4">
+          <div class="flex items-center justify-between border-b border-subtle pb-3">
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-lg flex items-center justify-center surface-elevated text-lime"><i class="fa-solid fa-sun"></i></span>
+              <div>
+                <h3 class="font-bold text-lg leading-none">AM Routine</h3>
+                <p class="font-mono text-xs text-muted mt-0.5">Protection &amp; UV defense</p>
+              </div>
+            </div>
+            <span class="font-mono text-xs px-2 py-1 rounded surface-elevated" id="u3-am-count">0 items</span>
+          </div>
+          <div id="u3-am-list" class="space-y-3"></div>
+        </div>
+
+        <div class="surface-card space-y-4">
+          <div class="flex items-center justify-between border-b border-subtle pb-3">
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-lg flex items-center justify-center surface-elevated text-rust"><i class="fa-solid fa-moon"></i></span>
+              <div>
+                <h3 class="font-bold text-lg leading-none">PM Routine</h3>
+                <p class="font-mono text-xs text-muted mt-0.5">Repair &amp; exfoliation</p>
+              </div>
+            </div>
+            <span class="font-mono text-xs px-2 py-1 rounded surface-elevated" id="u3-pm-count">0 items</span>
+          </div>
+          <div id="u3-pm-list" class="space-y-3"></div>
+        </div>
+      </div>
+
+      <div class="surface-card space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 class="font-bold text-lg">Active Compatibility &amp; Clash Rules (Built-in + Custom)</h3>
+          <span class="font-mono text-xs text-lime" id="u3-rules-count">8 active rules</span>
+        </div>
+        <div id="u3-matrix-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         SCREEN U4: BADGES & AFFILIATE LEDGER
+         ======================================================= -->
+    <section id="view-u4" class="app-view hidden space-y-6">
+      <div class="surface-card flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <div class="font-mono text-xs text-lime font-bold mb-1">U4 · GAMIFICATION VAULT &amp; 0% BIAS AFFILIATE LEDGER</div>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Badges, Patch-Test Logger &amp; Ledger</h2>
+          <p class="text-sm text-muted mt-1">Unlock built-in or custom badges, log 14-day barrier patch tests, and export your workspace reports.</p>
+        </div>
+        <div class="surface-elevated px-5 py-3 flex items-center gap-4 shrink-0">
+          <div>
+            <div class="font-mono text-[11px] text-muted">CURRENT RANK</div>
+            <div class="font-bold text-base text-lime" id="u4-rank-title">Label Detective</div>
+          </div>
+          <div class="h-9 w-px" style="background: var(--border-subtle);"></div>
+          <div class="text-right">
+            <div class="font-mono text-2xl font-bold" id="u4-points-big">145</div>
+            <div class="font-mono text-[10px] text-muted">TOTAL PTS</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between">
+        <h3 class="font-bold text-lg">Unlockable Badges (Built-in + Custom)</h3>
+        <button onclick="openStudioTab('catalog')" class="btn-outline px-3 py-1.5 text-xs font-mono font-bold">+ Create Custom Badge</button>
+      </div>
+      <div id="u4-badges-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- 14-Day Patch Test Form -->
+        <div class="lg:col-span-7 surface-card space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="font-bold text-lg">Submit 14-Day Patch-Test Log</h3>
+              <p class="text-xs text-muted">Earns <span class="font-mono text-lime font-bold">+100 PTS</span> toward Patch-Test Pro.</p>
+            </div>
+            <i class="fa-solid fa-clipboard-check text-2xl text-lime"></i>
+          </div>
+          <form onsubmit="submitPatchTest(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block font-mono text-xs text-muted mb-1">Product Tested</label>
+              <select id="patch-product" class="w-full px-3 py-2 text-sm input-field" required></select>
+            </div>
+            <div>
+              <label class="block font-mono text-xs text-muted mb-1">14-Day Outcome</label>
+              <select id="patch-outcome" class="w-full px-3 py-2 text-sm input-field" required>
+                <option value="No Irritation — Safe">No Irritation — Safe</option>
+                <option value="Mild Purging (Days 3–7)">Mild Purging (Days 3–7)</option>
+                <option value="Redness / Stinging — Stopped">Redness / Stinging — Stopped</option>
+                <option value="Breakout / Clogged Pores">Breakout / Clogged Pores</option>
+              </select>
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block font-mono text-xs text-muted mb-1">Honest Peer Note</label>
+              <input id="patch-note" type="text" required placeholder="e.g., Zero white cast in humid weather, no pilling." class="w-full px-3 py-2 text-sm input-field" />
+            </div>
+            <div class="sm:col-span-2">
+              <button type="submit" class="btn-lime w-full h-11 text-sm">Log Verified Patch-Test (+100 pts)</button>
+            </div>
+          </form>
+          <div id="u4-patch-list" class="space-y-2 max-h-44 overflow-y-auto pt-2 border-t border-subtle"></div>
+        </div>
+
+        <!-- Export & Activity Log -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="surface-card space-y-3">
+            <h3 class="font-bold text-lg">Export Routine &amp; Workspace</h3>
+            <div class="grid grid-cols-2 gap-2.5">
+              <button onclick="exportRoutineReport('txt')" class="btn-outline p-3 text-xs font-mono font-bold flex flex-col items-center gap-1.5">
+                <i class="fa-solid fa-file-lines text-lime text-base"></i> Routine (.TXT)
+              </button>
+              <button onclick="exportRoutineReport('json')" class="btn-outline p-3 text-xs font-mono font-bold flex flex-col items-center gap-1.5">
+                <i class="fa-solid fa-code text-lime text-base"></i> Routine (.JSON)
+              </button>
+            </div>
+          </div>
+          <div class="surface-card space-y-2">
+            <div class="font-mono text-xs text-muted uppercase">Live Points Ledger</div>
+            <div id="u4-activity-log" class="space-y-1.5 max-h-48 overflow-y-auto font-mono text-xs"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Transparent Affiliate Ledger -->
+      <div class="surface-card space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h3 class="font-bold text-lg">Transparent Affiliate Ledger</h3>
+            <p class="text-xs text-muted">Disclosed commission rates with strict 0% ranking weight.</p>
+          </div>
+          <span class="pill-safe px-3 py-1 rounded font-mono text-xs font-bold"><i class="fa-solid fa-lock mr-1"></i>0% Commission Bias</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs sm:text-sm border-collapse">
+            <thead>
+              <tr class="border-b border-subtle font-mono text-xs text-muted">
+                <th class="py-2 pr-4">Marketplace</th>
+                <th class="py-2 px-4">Disclosed Commission</th>
+                <th class="py-2 px-4">Ranking Weight</th>
+                <th class="py-2 pl-4">Ad-Trap Safeguard</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--border-subtle)]">
+              <tr><td class="py-2.5 pr-4 font-bold">Nykaa</td><td class="py-2.5 px-4 font-mono">4.5%</td><td class="py-2.5 px-4 font-mono text-lime font-bold">0.0%</td><td class="py-2.5 pl-4 text-muted">Strips Sponsored top-row cards</td></tr>
+              <tr><td class="py-2.5 pr-4 font-bold">Amazon India</td><td class="py-2.5 px-4 font-mono">5.0%</td><td class="py-2.5 px-4 font-mono text-lime font-bold">0.0%</td><td class="py-2.5 pl-4 text-muted">Flags combo-pack ₹/ml inflation</td></tr>
+              <tr><td class="py-2.5 pr-4 font-bold">Myntra Beauty</td><td class="py-2.5 px-4 font-mono">4.0%</td><td class="py-2.5 px-4 font-mono text-lime font-bold">0.0%</td><td class="py-2.5 pl-4 text-muted">Compares true net-ml post-coupon</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         SCREEN ADD-ONS HUB (7 BUILT-IN + CUSTOM WIDGETS)
+         ======================================================= -->
+    <section id="view-addons" class="app-view hidden space-y-6">
+      <div class="surface-card flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <div class="font-mono text-xs text-lime font-bold mb-1">MODULAR FEATURE ADD-ONS &amp; USER-CREATED WIDGETS</div>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Add-Ons Hub</h2>
+          <p class="text-sm text-muted mt-1">Toggle built-in power tools or build your own custom interactive widgets from scratch in the Customize Studio.</p>
+        </div>
+        <button onclick="openStudioTab('addons')" class="btn-lime h-11 px-5 text-xs sm:text-sm flex items-center gap-2 shrink-0">
+          <i class="fa-solid fa-wand-sparkles"></i> Manage Add-Ons &amp; Build Widget
+        </button>
+      </div>
+
+      <!-- User-Created Custom Widgets (Hub location) -->
+      <div id="addons-custom-widgets" class="grid grid-cols-1 md:grid-cols-2 gap-5 empty:hidden"></div>
+
+      <!-- Enabled Built-In Feature Add-Ons -->
+      <div id="addons-builtin-container" class="space-y-6"></div>
+    </section>
+
+    <!-- =======================================================
+         SCREEN DTL METRICS (DEMO DAY JURY VIEW)
+         ======================================================= -->
+    <section id="view-dtl" class="app-view hidden space-y-6">
+      <div class="surface-card flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <div class="font-mono text-xs text-lime font-bold mb-1">JAMIA MILLIA ISLAMIA · CSE (DATA SCIENCE) · GATES G1–G5</div>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Design Thinking Lab — Demo Day Metrics</h2>
+          <p class="text-sm text-muted mt-1">Team 4 Unknown: <strong style="color: var(--text-primary);">Abdul Kadir · Naveed Ali · Shazar · Adil Raza</strong></p>
+        </div>
+        <div class="font-mono text-xs surface-elevated px-4 py-2.5">
+          <div>40-DAY SPRINT · 13/13 MEETINGS</div>
+          <div class="text-lime font-bold mt-0.5">TRACE: U1–U4 &lt; F1 &lt; S1–S6 &lt; N1–N4 &lt; P1–P7</div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+        <div class="surface-card"><div class="font-mono text-xs text-muted">SURVEYS</div><div class="font-mono text-2xl font-bold text-lime mt-1">100+</div><div class="text-xs text-muted mt-1">83% ad distrust</div></div>
+        <div class="surface-card"><div class="font-mono text-xs text-muted">INTERVIEWS</div><div class="font-mono text-2xl font-bold mt-1">15+</div><div class="text-xs text-muted mt-1">7 Gen-Z personas</div></div>
+        <div class="surface-card"><div class="font-mono text-xs text-muted">NORMAN ERRORS</div><div class="font-mono text-2xl font-bold text-rust mt-1">26</div><div class="text-xs text-muted mt-1">15 Slips · 11 Mistakes</div></div>
+        <div class="surface-card"><div class="font-mono text-xs text-muted">SUS SCORE</div><div class="font-mono text-2xl font-bold text-lime mt-1">84.5</div><div class="text-xs text-muted mt-1">Up from 66 (v1→v2)</div></div>
+        <div class="surface-card"><div class="font-mono text-xs text-muted">TASK TIME</div><div class="font-mono text-2xl font-bold text-lime mt-1">34s</div><div class="text-xs text-muted mt-1">Down from 62s (-45%)</div></div>
+        <div class="surface-card"><div class="font-mono text-xs text-muted">CLASH RECALL</div><div class="font-mono text-2xl font-bold text-lime mt-1">96%</div><div class="text-xs text-muted mt-1">Up from 71%</div></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="surface-card space-y-3">
+          <h3 class="font-bold text-lg">UX-Law Audit (Table 9 · Gate G4)</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+            <div class="surface-elevated p-3"><strong class="text-lime font-mono">Hick's Law</strong><p class="text-muted mt-0.5">3 top filters + Safe Only chip on U1.</p></div>
+            <div class="surface-elevated p-3"><strong class="text-lime font-mono">Fitts's Law</strong><p class="text-muted mt-0.5">Large thumb-zone CTAs &amp; mobile bottom bar.</p></div>
+            <div class="surface-elevated p-3"><strong class="text-lime font-mono">Miller's Law</strong><p class="text-muted mt-0.5">5-card chunked INCI output on U2.</p></div>
+            <div class="surface-elevated p-3"><strong class="text-lime font-mono">Doherty Threshold</strong><p class="text-muted mt-0.5">Instant client-side parsing &amp; clash alerts.</p></div>
+            <div class="surface-elevated p-3"><strong class="text-lime font-mono">Law of Proximity</strong><p class="text-muted mt-0.5">MRP, ml &amp; ₹/ml grouped on every card.</p></div>
+            <div class="surface-elevated p-3"><strong class="text-lime font-mono">Tesler's Law</strong><p class="text-muted mt-0.5">1-click Auto-Fix Routine &amp; Studio presets.</p></div>
+          </div>
+        </div>
+        <div class="surface-card space-y-3">
+          <h3 class="font-bold text-lg">Team Design Quest Badges Earned</h3>
+          <div class="grid grid-cols-2 gap-2.5 text-xs">
+            <div class="surface-elevated p-3"><div class="font-mono text-lime font-bold">EMPATH</div><p class="text-muted mt-0.5">15+ interviews &amp; 7 named Gen-Z personas.</p></div>
+            <div class="surface-elevated p-3"><div class="font-mono text-rust font-bold">ERROR HUNTER</div><p class="text-muted mt-0.5">26 Norman Slips &amp; Mistakes classified.</p></div>
+            <div class="surface-elevated p-3"><div class="font-mono text-lime font-bold">IDEA ENGINE</div><p class="text-muted mt-0.5">42+ concepts &amp; C→D Clash Graph merge.</p></div>
+            <div class="surface-elevated p-3"><div class="font-mono text-lime font-bold">TESTER</div><p class="text-muted mt-0.5">v1→v2 SUS jump 66 → 84.5 &amp; 2-user retest.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         SCREEN STUDIO: FULL FROM-SCRATCH CUSTOMIZE STUDIO (6 TABS)
+         ======================================================= -->
+    <section id="view-studio" class="app-view hidden space-y-6">
+      <div class="surface-card flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <div class="font-mono text-xs text-lime font-bold mb-1">FROM-SCRATCH BUILDER · LIVE LOCALSTORAGE PERSISTENCE</div>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Customize Studio &amp; Feature Add-On Manager</h2>
+          <p class="text-sm text-muted mt-1">Modify colors, typography, personas, Truth Score weights, INCI/clash rules, custom products, badges, add-ons, and widgets in real time.</p>
+        </div>
+        <button onclick="switchTab('u1')" class="btn-outline h-11 px-4 text-xs sm:text-sm font-mono font-bold shrink-0">
+          <i class="fa-solid fa-arrow-left mr-1.5"></i> Back to App
+        </button>
+      </div>
+
+      <!-- 6 Studio Sub-Tabs -->
+      <div class="flex flex-wrap gap-2" id="studio-subtabs">
+        <button onclick="openStudioTab('brand')" data-stab="brand" class="stab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-mono font-bold">A · Brand &amp; Visuals</button>
+        <button onclick="openStudioTab('persona')" data-stab="persona" class="stab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-mono font-bold">B · Personas</button>
+        <button onclick="openStudioTab('rules')" data-stab="rules" class="stab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-mono font-bold">C · Formula &amp; Rules</button>
+        <button onclick="openStudioTab('catalog')" data-stab="catalog" class="stab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-mono font-bold">D · Catalog &amp; Badges</button>
+        <button onclick="openStudioTab('addons')" data-stab="addons" class="stab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-mono font-bold">E · Add-Ons &amp; Widgets</button>
+        <button onclick="openStudioTab('system')" data-stab="system" class="stab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-mono font-bold">F · Nav, Export &amp; Reset</button>
+      </div>
+
+      <!-- TAB A: BRAND & VISUAL STUDIO -->
+      <div id="stab-brand" class="studio-pane space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="surface-card space-y-4">
+            <h3 class="font-bold text-lg">Brand Identity &amp; Theme Presets</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block font-mono text-xs text-muted mb-1">App Brand Name</label>
+                <input id="st-brand-name" type="text" oninput="updateBrand('name', this.value)" class="w-full px-3 py-2 text-sm input-field" />
+              </div>
+              <div>
+                <label class="block font-mono text-xs text-muted mb-1">Subtitle / Tagline</label>
+                <input id="st-brand-tagline" type="text" oninput="updateBrand('tagline', this.value)" class="w-full px-3 py-2 text-sm input-field" />
+              </div>
+            </div>
+            <div>
+              <label class="block font-mono text-xs text-muted mb-2 uppercase">Quick Theme Presets</label>
+              <div class="flex flex-wrap gap-2">
+                <button onclick="applyThemePreset('cyber')" class="btn-outline px-3 py-2 text-xs font-mono font-bold">Cyber Black</button>
+                <button onclick="applyThemePreset('chalk')" class="btn-outline px-3 py-2 text-xs font-mono font-bold">Chalk White</button>
+                <button onclick="applyThemePreset('aaa')" class="btn-outline px-3 py-2 text-xs font-mono font-bold">WCAG 7:1 High Contrast</button>
+                <button onclick="applyThemePreset('cherry')" class="btn-outline px-3 py-2 text-xs font-mono font-bold">Cherry Editorial</button>
+                <button onclick="applyThemePreset('darkblue')" class="btn-outline px-3 py-2 text-xs font-mono font-bold">Dark Blue Lab</button>
+              </div>
+            </div>
+            <div>
+              <label class="block font-mono text-xs text-muted mb-2 uppercase">Custom Hex Color Pickers (Live)</label>
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                <label class="surface-elevated p-2.5 flex items-center justify-between gap-2 text-xs font-mono cursor-pointer">
+                  <span>Background</span>
+                  <input type="color" id="col-bg" oninput="updateColor('bg', this.value)" class="w-7 h-7 rounded cursor-pointer bg-transparent" />
+                </label>
+                <label class="surface-elevated p-2.5 flex items-center justify-between gap-2 text-xs font-mono cursor-pointer">
+                  <span>Surface/Card</span>
+                  <input type="color" id="col-card" oninput="updateColor('card', this.value)" class="w-7 h-7 rounded cursor-pointer bg-transparent" />
+                </label>
+                <label class="surface-elevated p-2.5 flex items-center justify-between gap-2 text-xs font-mono cursor-pointer">
+                  <span>Primary Accent</span>
+                  <input type="color" id="col-accent" oninput="updateColor('accent', this.value)" class="w-7 h-7 rounded cursor-pointer bg-transparent" />
+                </label>
+                <label class="surface-elevated p-2.5 flex items-center justify-between gap-2 text-xs font-mono cursor-pointer">
+                  <span>Danger/Clash</span>
+                  <input type="color" id="col-danger" oninput="updateColor('danger', this.value)" class="w-7 h-7 rounded cursor-pointer bg-transparent" />
+                </label>
+                <label class="surface-elevated p-2.5 flex items-center justify-between gap-2 text-xs font-mono cursor-pointer">
+                  <span>Main Text</span>
+                  <input type="color" id="col-text" oninput="updateColor('text', this.value)" class="w-7 h-7 rounded cursor-pointer bg-transparent" />
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="surface-card space-y-4">
+            <h3 class="font-bold text-lg">Typography, Scale &amp; Layout</h3>
+            <div>
+              <label class="block font-mono text-xs text-muted mb-1">Font Family</label>
+              <select id="st-font" onchange="updateVisual('font', this.value)" class="w-full px-3 py-2 text-sm input-field">
+                <option value="'Space Grotesk', sans-serif">Modern Sans (Space Grotesk)</option>
+                <option value="'JetBrains Mono', monospace">Editorial Mono (JetBrains Mono)</option>
+                <option value="'DM Sans', sans-serif">Clean Geometric (DM Sans)</option>
+              </select>
+            </div>
+            <div>
+              <div class="flex justify-between font-mono text-xs mb-1"><span class="text-muted">UI Zoom Scale</span><span id="st-zoom-val" class="text-lime font-bold">100%</span></div>
+              <input id="st-zoom" type="range" min="85" max="140" step="5" oninput="updateVisual('zoom', Number(this.value))" class="w-full accent-[#BFFF38]" />
+            </div>
+            <div>
+              <div class="flex justify-between font-mono text-xs mb-1"><span class="text-muted">Corner Radius</span><span id="st-radius-val" class="text-lime font-bold">12px</span></div>
+              <input id="st-radius" type="range" min="0" max="24" step="2" oninput="updateVisual('radius', Number(this.value))" class="w-full accent-[#BFFF38]" />
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block font-mono text-xs text-muted mb-1">Card Density</label>
+                <select id="st-density" onchange="updateVisual('density', this.value)" class="w-full px-3 py-2 text-xs font-mono input-field">
+                  <option value="compact">Compact (14px)</option>
+                  <option value="comfortable">Comfortable (20px)</option>
+                  <option value="spacious">Spacious (28px)</option>
+                </select>
+              </div>
+              <div class="flex items-end">
+                <button id="st-dots-btn" onclick="toggleDotGrid()" class="btn-outline w-full py-2 px-3 text-xs font-mono font-bold">
+                  Dot-Grid: ON
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB B: PROFILE & PERSONA STUDIO -->
+      <div id="stab-persona" class="studio-pane hidden space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-5 surface-card space-y-3">
+            <h3 class="font-bold text-lg">Select Persona (7 Research + Custom)</h3>
+            <div id="st-persona-list" class="space-y-2 max-h-[420px] overflow-y-auto"></div>
+          </div>
+          <div class="lg:col-span-7 surface-card space-y-4">
+            <h3 class="font-bold text-lg">Create / Edit Custom Persona From Scratch</h3>
+            <form onsubmit="saveCustomPersona(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block font-mono text-xs text-muted mb-1">Name</label>
+                <input id="cp-name" type="text" required placeholder="e.g., Kabir" class="w-full px-3 py-2 text-sm input-field" />
+              </div>
+              <div>
+                <label class="block font-mono text-xs text-muted mb-1">Age</label>
+                <input id="cp-age" type="number" value="20" min="14" max="60" class="w-full px-3 py-2 text-sm font-mono input-field" />
+              </div>
+              <div>
+                <label class="block font-mono text-xs text-muted mb-1">Skin Type</label>
+                <input id="cp-skin" type="text" value="Combination / Acne-Prone" class="w-full px-3 py-2 text-sm input-field" />
+              </div>
+              <div>
+                <label class="block font-mono text-xs text-muted mb-1">Hair / Scalp Type</label>
+                <input id="cp-hair" type="text" value="Oily Scalp / Hairfall" class="w-full px-3 py-2 text-sm input-field" />
+              </div>
+              <div>
+                <label class="block font-mono text-xs text-muted mb-1">Grooming Focus</label>
+                <input id="cp-groom" type="text" value="Sensitive Post-Shave" class="w-full px-3 py-2 text-sm input-field" />
+              </div>
+              <div>
+                <label class="block font-mono text-xs text-muted mb-1">Monthly Budget Cap: <span id="cp-budget-lbl" class="text-lime font-bold">₹1000</span></label>
+                <input id="cp-budget" type="range" min="200" max="5000" step="100" value="1000" oninput="document.getElementById('cp-budget-lbl').textContent='₹'+this.value" class="w-full accent-[#BFFF38] mt-2" />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block font-mono text-xs text-muted mb-1">Custom Avoid Ingredients (comma-separated)</label>
+                <input id="cp-avoid" type="text" value="Fragrance, Alcohol Denat, Sulfates (SLS/SLES)" class="w-full px-3 py-2 text-xs font-mono input-field" />
+              </div>
+              <div class="sm:col-span-2">
+                <button type="submit" class="btn-lime w-full h-11 text-sm">Save &amp; Activate Custom Persona</button>
+              </div>
+            </form>
+
+            <!-- Quick Edit Active Profile Avoid Chips -->
+            <div class="pt-3 border-t border-subtle space-y-2">
+              <div class="font-mono text-xs text-muted uppercase">Active Profile Avoid-Ingredient Chips (Click to toggle or add)</div>
+              <div id="st-active-avoid-chips" class="flex flex-wrap gap-2"></div>
+              <div class="flex gap-2 pt-1">
+                <input id="st-new-avoid-input" type="text" placeholder="Add any ingredient to avoid (e.g., Coconut Oil)..." class="flex-1 px-3 py-2 text-xs font-mono input-field" />
+                <button onclick="addCustomAvoidTag()" class="btn-outline px-3 py-2 text-xs font-mono font-bold">+ Add</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB C: TRUTH FORMULA & RULES ENGINE -->
+      <div id="stab-rules" class="studio-pane hidden space-y-6">
+        <!-- Truth Score Formula Sliders -->
+        <div class="surface-card space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h3 class="font-bold text-lg">Custom Truth Score Formula Weights</h3>
+              <p class="text-xs text-muted">Adjust how U1 calculates every product's Truth Score (auto-normalized to 100%).</p>
+            </div>
+            <span class="pill-safe px-3 py-1 rounded font-mono text-xs font-bold" id="st-weight-total">Normalized: 100%</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="surface-elevated p-3 space-y-1.5">
+              <div class="flex justify-between font-mono text-xs"><span>Clinical Efficacy</span><span id="w-eff-val" class="text-lime font-bold">35%</span></div>
+              <input id="w-eff" type="range" min="0" max="100" value="35" oninput="updateFormulaWeight('efficacy', Number(this.value))" class="w-full accent-[#BFFF38]" />
+            </div>
+            <div class="surface-elevated p-3 space-y-1.5">
+              <div class="flex justify-between font-mono text-xs"><span>Ingredient Safety</span><span id="w-saf-val" class="text-lime font-bold">30%</span></div>
+              <input id="w-saf" type="range" min="0" max="100" value="30" oninput="updateFormulaWeight('safety', Number(this.value))" class="w-full accent-[#BFFF38]" />
+            </div>
+            <div class="surface-elevated p-3 space-y-1.5">
+              <div class="flex justify-between font-mono text-xs"><span>Cost/ml Value</span><span id="w-val-val" class="text-lime font-bold">20%</span></div>
+              <input id="w-val" type="range" min="0" max="100" value="20" oninput="updateFormulaWeight('value', Number(this.value))" class="w-full accent-[#BFFF38]" />
+            </div>
+            <div class="surface-elevated p-3 space-y-1.5">
+              <div class="flex justify-between font-mono text-xs"><span>Review Authenticity</span><span id="w-rev-val" class="text-lime font-bold">15%</span></div>
+              <input id="w-rev" type="range" min="0" max="100" value="15" oninput="updateFormulaWeight('reviews', Number(this.value))" class="w-full accent-[#BFFF38]" />
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Add Custom Ingredient Rule -->
+          <div class="surface-card space-y-4">
+            <h3 class="font-bold text-lg">Add Custom Ingredient Rule (U2 Scanner)</h3>
+            <form onsubmit="addCustomIngredientRule(event)" class="space-y-3">
+              <div class="grid grid-cols-2 gap-3">
+                <input id="ci-name" type="text" required placeholder="Ingredient (e.g., Kojic Acid)" class="px-3 py-2 text-sm input-field" />
+                <select id="ci-risk" class="px-3 py-2 text-sm input-field">
+                  <option value="active">Safe / Clinical Active (+10)</option>
+                  <option value="caution">Caution (-5)</option>
+                  <option value="irritant">Avoid / Irritant (-12)</option>
+                </select>
+              </div>
+              <input id="ci-note" type="text" required placeholder="Plain-English explanation..." class="w-full px-3 py-2 text-sm input-field" />
+              <button type="submit" class="btn-lime w-full h-10 text-xs font-mono">Add Ingredient Rule</button>
+            </form>
+            <div id="st-custom-inci-list" class="space-y-2 max-h-40 overflow-y-auto"></div>
+          </div>
+
+          <!-- Add Custom Clash Rule -->
+          <div class="surface-card space-y-4">
+            <h3 class="font-bold text-lg">Add Custom Chemical Clash Rule (U2 &amp; U3)</h3>
+            <form onsubmit="addCustomClashRule(event)" class="space-y-3">
+              <div class="grid grid-cols-2 gap-3">
+                <input id="cc-a" type="text" required placeholder="Ingredient A (e.g., Vitamin C)" class="px-3 py-2 text-sm input-field" />
+                <input id="cc-b" type="text" required placeholder="Ingredient B (e.g., Retinol)" class="px-3 py-2 text-sm input-field" />
+              </div>
+              <div class="grid grid-cols-3 gap-3">
+                <select id="cc-sev" class="px-3 py-2 text-sm input-field">
+                  <option value="HIGH">High Risk</option>
+                  <option value="MEDIUM">Moderate</option>
+                  <option value="SYNERGY">Synergy</option>
+                </select>
+                <input id="cc-msg" type="text" required placeholder="Warning &amp; auto-fix advice..." class="col-span-2 px-3 py-2 text-sm input-field" />
+              </div>
+              <button type="submit" class="btn-lime w-full h-10 text-xs font-mono">Add Clash Rule</button>
+            </form>
+            <div id="st-custom-clash-list" class="space-y-2 max-h-40 overflow-y-auto"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB D: CATALOG & BADGE BUILDER -->
+      <div id="stab-catalog" class="studio-pane hidden space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Add Custom Product -->
+          <div class="lg:col-span-7 surface-card space-y-4">
+            <h3 class="font-bold text-lg">Add Custom Product From Scratch (Appears in U1)</h3>
+            <form onsubmit="addCustomProduct(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <input id="np-name" type="text" required placeholder="Product Name" class="px-3 py-2 text-sm input-field" />
+              <input id="np-brand" type="text" required placeholder="Brand Name" class="px-3 py-2 text-sm input-field" />
+              <select id="np-cat" class="px-3 py-2 text-sm input-field">
+                <option value="Skincare">Skincare</option>
+                <option value="Haircare">Haircare</option>
+                <option value="Sun Care">Sun Care</option>
+                <option value="Grooming">Grooming</option>
+              </select>
+              <div class="grid grid-cols-2 gap-2">
+                <input id="np-mrp" type="number" required placeholder="MRP ₹" min="50" class="px-3 py-2 text-sm font-mono input-field" />
+                <input id="np-ml" type="number" required placeholder="Vol ml" min="5" class="px-3 py-2 text-sm font-mono input-field" />
+              </div>
+              <input id="np-actives" type="text" required placeholder="Key Actives (comma-sep, e.g. Niacinamide, Zinc PCA)" class="sm:col-span-2 px-3 py-2 text-xs font-mono input-field" />
+              <input id="np-inci" type="text" required placeholder="Full INCI list..." class="sm:col-span-2 px-3 py-2 text-xs font-mono input-field" />
+              <input id="np-hype" type="text" placeholder="Hype Claim (optional)" class="px-3 py-2 text-xs input-field" />
+              <input id="np-reality" type="text" placeholder="Clinical Reality Check" class="px-3 py-2 text-xs input-field" />
+              <button type="submit" class="sm:col-span-2 btn-lime h-11 text-sm">Add Product to Live Catalog</button>
+            </form>
+            <div id="st-custom-products-list" class="space-y-2 max-h-40 overflow-y-auto pt-2 border-t border-subtle"></div>
+          </div>
+
+          <!-- Create Custom Badge -->
+          <div class="lg:col-span-5 surface-card space-y-4">
+            <h3 class="font-bold text-lg">Create Custom Badge (Appears in U4)</h3>
+            <form onsubmit="addCustomBadge(event)" class="space-y-3">
+              <input id="nb-name" type="text" required placeholder="Badge Name (e.g., SPF Loyalist)" class="w-full px-3 py-2 text-sm input-field" />
+              <div class="grid grid-cols-2 gap-3">
+                <input id="nb-emoji" type="text" value="🛡️" required placeholder="Emoji" class="px-3 py-2 text-sm input-field" />
+                <input id="nb-req" type="number" value="300" min="50" required placeholder="Points Required" class="px-3 py-2 text-sm font-mono input-field" />
+              </div>
+              <input id="nb-desc" type="text" required placeholder="Criteria description..." class="w-full px-3 py-2 text-sm input-field" />
+              <button type="submit" class="btn-lime w-full h-11 text-sm">Create Custom Badge</button>
+            </form>
+            <div id="st-custom-badges-list" class="space-y-2 max-h-48 overflow-y-auto pt-2 border-t border-subtle"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB E: FEATURE ADD-ONS & CUSTOM WIDGET CREATOR -->
+      <div id="stab-addons" class="studio-pane hidden space-y-6">
+        <div class="surface-card space-y-4">
+          <div>
+            <h3 class="font-bold text-lg">Toggle Built-In Feature Add-Ons (Live in Add-Ons Hub)</h3>
+            <p class="text-xs text-muted">Turn any power tool ON or OFF at will.</p>
+          </div>
+          <div id="st-addons-toggles" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+        </div>
+
+        <div class="surface-card space-y-4">
+          <div>
+            <h3 class="font-bold text-lg">Build Your Own Custom Feature Widget</h3>
+            <p class="text-xs text-muted">Create an interactive Checklist, Habit Counter, Goal Tracker, or Quick Note Card and pin it to the Add-Ons Hub or Top of Explore Feed.</p>
+          </div>
+          <form onsubmit="createCustomWidget(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <input id="cw-title" type="text" required placeholder="Widget Title (e.g., Scalp Massage Streak)" class="px-3 py-2 text-sm input-field" />
+            <select id="cw-type" class="px-3 py-2 text-sm input-field">
+              <option value="checklist">Interactive Checklist</option>
+              <option value="counter">Daily Habit Counter</option>
+              <option value="goal">Progress Goal Tracker</option>
+              <option value="note">Quick Note Card</option>
+            </select>
+            <select id="cw-loc" class="px-3 py-2 text-sm input-field">
+              <option value="addons">Show in Add-Ons Hub</option>
+              <option value="u1">Pin to Top of Explore (U1)</option>
+            </select>
+            <input id="cw-init" type="text" required placeholder="Items (a,b,c) OR Target (e.g. 10) OR Note" class="px-3 py-2 text-xs font-mono input-field" />
+            <button type="submit" class="sm:col-span-2 lg:col-span-4 btn-lime h-11 text-sm">Create &amp; Deploy Custom Widget</button>
+          </form>
+          <div id="st-custom-widgets-list" class="space-y-2 pt-2 border-t border-subtle"></div>
+        </div>
+      </div>
+
+      <!-- TAB F: NAVIGATION, EXPORT/IMPORT & DPDP RESET -->
+      <div id="stab-system" class="studio-pane hidden space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="surface-card space-y-4">
+            <h3 class="font-bold text-lg">Show / Hide Navigation Tabs</h3>
+            <p class="text-xs text-muted">Simplify the app to only the screens you want.</p>
+            <div id="st-nav-visibility" class="space-y-2"></div>
+          </div>
+
+          <div class="surface-card space-y-4">
+            <h3 class="font-bold text-lg">Export / Import Complete Custom Setup</h3>
+            <p class="text-xs text-muted">Backup or share your entire UNSPONSORED setup (themes, personas, products, rules, add-ons, widgets) as a single JSON file.</p>
+            <div class="grid grid-cols-2 gap-3">
+              <button onclick="exportFullSetup()" class="btn-lime h-11 text-xs font-mono flex items-center justify-center gap-2">
+                <i class="fa-solid fa-download"></i> Export Setup (.JSON)
+              </button>
+              <label class="btn-outline h-11 text-xs font-mono font-bold flex items-center justify-center gap-2 cursor-pointer">
+                <i class="fa-solid fa-upload text-lime"></i> Import Setup (.JSON)
+                <input type="file" accept=".json" onchange="importFullSetup(event)" class="hidden" />
+              </label>
+            </div>
+
+            <div class="pt-4 border-t border-subtle space-y-2.5">
+              <div class="font-mono text-xs font-bold text-rust">DPDP ACT 2023 — DATA ERASURE</div>
+              <p class="text-xs text-muted">Zero PII is stored on any server. Click below to erase all local data and reset to factory defaults.</p>
+              <button id="dpdp-reset-btn" onclick="handleDpdpReset()" class="w-full py-2.5 rounded-lg text-xs font-mono font-bold pill-danger">
+                <i class="fa-solid fa-trash-can mr-1.5"></i> Erase All Personal Data &amp; Factory Reset
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       MOBILE BOTTOM NAVIGATION BAR
+       ========================================================= -->
+  <nav id="mobile-nav" class="xl:hidden fixed bottom-0 inset-x-0 z-40 border-t border-subtle backdrop-blur-md px-2 py-2" style="background-color: color-mix(in srgb, var(--bg-canvas) 95%, transparent);">
+    <!-- Rendered by JS -->
+  </nav>
+
+  <!-- =========================================================
+       MARKETPLACE COMPARATOR MODAL
+       ========================================================= -->
+  <div id="modal-backdrop" onclick="closeModal()" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div onclick="event.stopPropagation()" class="surface-card w-full max-w-lg max-h-[85vh] overflow-y-auto space-y-4">
+      <div class="flex items-start justify-between gap-3 border-b border-subtle pb-3">
+        <div>
+          <div class="font-mono text-xs text-lime font-bold" id="modal-eyebrow">MARKETPLACE COMPARATOR</div>
+          <h3 class="font-bold text-xl mt-0.5" id="modal-title">Product</h3>
+        </div>
+        <button onclick="closeModal()" class="w-8 h-8 rounded-lg surface-elevated flex items-center justify-center shrink-0">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div id="modal-body" class="space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div id="toast-container" class="fixed bottom-20 xl:bottom-6 right-4 z-50 flex flex-col gap-2 max-w-sm pointer-events-none"></div>
+
+  <!-- =========================================================
+       APPLICATION JAVASCRIPT ENGINE
+       ========================================================= -->
+  <script>
+    // ---------------------------------------------------------
+    // 1. BUILT-IN DATA: 7 PERSONAS, 12 PRODUCTS, 40+ INCI, RULES
+    // ---------------------------------------------------------
+    const BASE_PERSONAS = [
+      { id: 'P1', name: 'Ashish', age: 19, skin: 'Oily / Acne-Prone', hair: 'Normal', groom: 'Basic', budgetCap: 800, avoid: ['Comedogenic Oils', 'Fragrance'], defaultAm: ['p4', 'p2'], defaultPm: ['p4', 'p1'] },
+      { id: 'P2', name: 'Vaanya', age: 20, skin: 'Combination / Tan', hair: 'Dry Ends', groom: 'Minimal', budgetCap: 1200, avoid: ['Alcohol Denat', 'Essential Oils'], defaultAm: ['p5', 'p2'], defaultPm: ['p1', 'p6'] },
+      { id: 'P3', name: 'Shaheem', age: 21, skin: 'Normal', hair: 'Dandruff / Hairfall', groom: 'Beard Care', budgetCap: 900, avoid: ['Sulfates (SLS/SLES)', 'Parabens'], defaultAm: ['p3', 'p2'], defaultPm: ['p7'] },
+      { id: 'P4', name: 'Abbas', age: 19, skin: 'Sensitive', hair: 'Normal', groom: 'Razor-Burn Prone', budgetCap: 500, avoid: ['Alcohol Denat', 'Fragrance'], defaultAm: ['p10', 'p2'], defaultPm: ['p6'] },
+      { id: 'P5', name: 'Imran', age: 22, skin: 'Oily', hair: 'Oily Scalp', groom: 'Budget Focus', budgetCap: 600, avoid: ['Sulfates (SLS/SLES)'], defaultAm: ['p4', 'p2'], defaultPm: ['p8'] },
+      { id: 'P6', name: 'Azzam', age: 20, skin: 'Dry / Sensitive', hair: 'Normal', groom: 'Clean INCI', budgetCap: 1500, avoid: ['Fragrance', 'Essential Oils', 'Alcohol Denat', 'Parabens'], defaultAm: ['p8', 'p2'], defaultPm: ['p11', 'p12'] },
+      { id: 'P7', name: 'Hanzala', age: 18, skin: 'Oily / Beginner', hair: 'Normal', groom: '2-Step Simple', budgetCap: 700, avoid: ['Fragrance'], defaultAm: ['p4', 'p2'], defaultPm: ['p4', 'p6'] },
+    ];
+
+    const BASE_CATALOG = [
+      { id: 'p1', name: 'Minimalist 10% Niacinamide Serum', brand: 'Minimalist', category: 'Skincare', mrp: 599, ml: 30, scores: { efficacy: 94, safety: 95, value: 84, reviews: 92 }, verdict: 'Clinical 10% B3 + Zinc controls sebum; fragrance-free.', actives: ['Niacinamide', 'Zinc PCA'], avoidTags: [], inci: 'Aqua, Niacinamide, Dimethyl Isosorbide, Zinc PCA, Glycerin, Panthenol', hypeClaim: '“Erases pores permanently in 3 days!”', reality: 'Refines oil & texture in 4 weeks; pores cannot physically shrink.', markets: [{ name: 'Nykaa', price: 599, note: 'Organic', trap: false }, { name: 'Amazon', price: 629, note: 'Sponsored bundle', trap: true }, { name: 'Myntra', price: 569, note: 'Best net ₹/ml', trap: false }] },
+      { id: 'p2', name: "Re'equil Ultra Matte Dry Touch SPF 50", brand: "Re'equil", category: 'Sun Care', mrp: 695, ml: 50, scores: { efficacy: 96, safety: 92, value: 82, reviews: 95 }, verdict: 'Zero white-cast silicone matte UV shield for humid India.', actives: ['Sunscreen SPF 50', 'Zinc Oxide'], avoidTags: [], inci: 'Cyclopentasiloxane, Zinc Oxide, Titanium Dioxide, Uvinul A Plus, Dimethicone', hypeClaim: '“12-hour waterproof sunblock!”', reality: 'High PA++++ protection; reapply every 2–3h outdoors.', markets: [{ name: 'Nykaa', price: 695, note: 'Verified', trap: false }, { name: 'Amazon', price: 645, note: 'Best price', trap: false }, { name: 'Myntra', price: 720, note: 'Ad markup', trap: true }] },
+      { id: 'p3', name: 'Scalpe Pro Anti-Dandruff Shampoo', brand: 'Glenmark', category: 'Haircare', mrp: 240, ml: 100, scores: { efficacy: 93, safety: 80, value: 96, reviews: 91 }, verdict: 'Climbazole + Zinc Pyrithione clears flakes at low ₹/ml.', actives: ['Climbazole', 'Zinc PCA'], avoidTags: ['Sulfates (SLS/SLES)'], inci: 'Aqua, Sodium Laureth Sulfate, Climbazole, Zinc Pyrithione, Glycerin', hypeClaim: '“Spa herbal dandruff cure!”', reality: 'Clinical pharmacy antifungal; contains SLES so use 2x/week.', markets: [{ name: 'Nykaa', price: 240, note: 'Pharmacy pick', trap: false }, { name: 'Amazon', price: 225, note: 'Lowest ₹/ml', trap: false }, { name: 'Myntra', price: 265, note: 'Combo pack', trap: true }] },
+      { id: 'p4', name: 'Simple Refreshing Facial Wash', brand: 'Simple', category: 'Skincare', mrp: 325, ml: 150, scores: { efficacy: 86, safety: 96, value: 95, reviews: 93 }, verdict: 'Soap-free, fragrance-free everyday gel cleanser.', actives: ['Panthenol'], avoidTags: [], inci: 'Aqua, Cocamidopropyl Betaine, Glycerin, Panthenol, Tocopherol', hypeClaim: '“Detoxifies deep toxins!”', reality: 'Gentle pH-balanced cleanser that respects skin barrier.', markets: [{ name: 'Nykaa', price: 325, note: 'Organic', trap: false }, { name: 'Amazon', price: 299, note: 'Lowest ₹/ml', trap: false }, { name: 'Myntra', price: 325, note: 'Standard MRP', trap: false }] },
+      { id: 'p5', name: 'Deconstruct Clearing Serum (2% Alpha Arbutin)', brand: 'Deconstruct', category: 'Skincare', mrp: 699, ml: 30, scores: { efficacy: 90, safety: 94, value: 78, reviews: 88 }, verdict: 'Fades sun tan & acne marks safely with 5% Niacinamide.', actives: ['Alpha Arbutin', 'Niacinamide'], avoidTags: [], inci: 'Aqua, Niacinamide, Alpha Arbutin, Propanediol, Glycerin, Hyaluronic Acid', hypeClaim: '“Instant glass skin brightening!”', reality: 'Gradually fades hyperpigmentation over 6–8 weeks with SPF.', markets: [{ name: 'Nykaa', price: 699, note: 'Verified', trap: false }, { name: 'Amazon', price: 649, note: 'Best net price', trap: false }, { name: 'Myntra', price: 699, note: 'Standard', trap: false }] },
+      { id: 'p6', name: 'Dot & Key Barrier Repair Ceramide Cream', brand: 'Dot & Key', category: 'Skincare', mrp: 395, ml: 100, scores: { efficacy: 91, safety: 94, value: 92, reviews: 90 }, verdict: '5 essential ceramides + probiotics; buffers retinol dryness.', actives: ['Ceramides', 'Panthenol'], avoidTags: [], inci: 'Aqua, Glycerin, Ceramide NP, Panthenol, Hyaluronic Acid, Squalane', hypeClaim: '“72-hour cellular regeneration!”', reality: 'Reliable 24h barrier moisturizer, non-comedogenic & fragrance-free.', markets: [{ name: 'Nykaa', price: 395, note: 'Organic', trap: false }, { name: 'Amazon', price: 365, note: 'Best price', trap: false }, { name: 'Myntra', price: 410, note: 'Sponsored slot', trap: true }] },
+      { id: 'p7', name: 'Sebamed Anti-Dandruff Shampoo pH 5.5', brand: 'Sebamed', category: 'Haircare', mrp: 580, ml: 200, scores: { efficacy: 92, safety: 90, value: 86, reviews: 92 }, verdict: 'Piroctone Olamine at pH 5.5; gentle on sensitive scalps.', actives: ['Piroctone Olamine'], avoidTags: ['Fragrance'], inci: 'Aqua, Sodium Laureth Sulfate, Piroctone Olamine, Glycerin, Parfum', hypeClaim: '“Dermatologist miracle scalp reset!”', reality: 'Effective mild antifungal; note mild fragrance for ultra-sensitive scalps.', markets: [{ name: 'Nykaa', price: 580, note: 'Organic', trap: false }, { name: 'Amazon', price: 540, note: 'Lowest ₹/ml', trap: false }, { name: 'Myntra', price: 580, note: 'Standard', trap: false }] },
+      { id: 'p8', name: 'Cetaphil Gentle Skin Cleanser', brand: 'Cetaphil', category: 'Skincare', mrp: 399, ml: 125, scores: { efficacy: 85, safety: 98, value: 90, reviews: 96 }, verdict: 'Gold-standard non-foaming cleanser for sensitive skin.', actives: ['Niacinamide', 'Panthenol'], avoidTags: [], inci: 'Aqua, Glycerin, Cetearyl Alcohol, Panthenol, Niacinamide', hypeClaim: '“Cures all acne & redness!”', reality: 'Zero-stripping cleanser; pairs with actives without irritating.', markets: [{ name: 'Nykaa', price: 399, note: 'Organic', trap: false }, { name: 'Amazon', price: 375, note: 'Best price', trap: false }, { name: 'Myntra', price: 399, note: 'Standard', trap: false }] },
+      { id: 'p9', name: 'Plum 2% Salicylic Acid Serum', brand: 'Plum', category: 'Skincare', mrp: 550, ml: 30, scores: { efficacy: 91, safety: 90, value: 82, reviews: 87 }, verdict: '2% encapsulated BHA unclogs pores; avoid layering with Retinol.', actives: ['Salicylic Acid', 'Niacinamide'], avoidTags: [], inci: 'Aqua, Salicylic Acid, Propanediol, Niacinamide, Glycerin, Allantoin', hypeClaim: '“Overnight pimple eraser!”', reality: 'Clears congestion over 2–4 weeks; limit to 3x/week.', markets: [{ name: 'Nykaa', price: 550, note: 'Ad-boosted mini', trap: true }, { name: 'Amazon', price: 499, note: 'Best price', trap: false }, { name: 'Myntra', price: 520, note: 'Clean', trap: false }] },
+      { id: 'p10', name: 'Bombay Shaving Co. Post-Shave Balm', brand: 'BSC', category: 'Grooming', mrp: 295, ml: 100, scores: { efficacy: 87, safety: 88, value: 92, reviews: 86 }, verdict: 'Alcohol-free Witch Hazel + Aloe calms razor burn fast.', actives: ['Centella Asiatica', 'Panthenol'], avoidTags: [], inci: 'Aqua, Aloe Barbadensis Leaf Juice, Glycerin, Centella Asiatica, Panthenol, Allantoin', hypeClaim: '“Instant icy barber finish!”', reality: 'Skips stinging Alcohol Denat so post-shave redness heals cleanly.', markets: [{ name: 'Nykaa', price: 295, note: 'Organic', trap: false }, { name: 'Amazon', price: 269, note: 'Lowest ₹/ml', trap: false }, { name: 'Myntra', price: 295, note: 'Standard', trap: false }] },
+      { id: 'p11', name: 'Minimalist 0.3% Retinol Night Serum', brand: 'Minimalist', category: 'Skincare', mrp: 599, ml: 30, scores: { efficacy: 95, safety: 86, value: 84, reviews: 91 }, verdict: 'Water-free Squalane base; clashes with AHA/BHA & BPO.', actives: ['Retinol', 'Squalane'], avoidTags: [], inci: 'Squalane, Caprylic/Capric Triglyceride, Retinol, Tocopherol, Ceramide NP', hypeClaim: '“Zero-purge overnight resurfacing!”', reality: 'Start 2x/week PM; buffer with ceramides and wear SPF daily.', markets: [{ name: 'Nykaa', price: 599, note: 'Verified', trap: false }, { name: 'Amazon', price: 599, note: 'Verified', trap: false }, { name: 'Myntra', price: 575, note: 'Best price', trap: false }] },
+      { id: 'p12', name: 'Pilgrim 5% Glycolic Acid Toner', brand: 'Pilgrim', category: 'Skincare', mrp: 395, ml: 100, scores: { efficacy: 88, safety: 82, value: 90, reviews: 84 }, verdict: 'Surface AHA exfoliant for tan; clashes with Retinol & BHA.', actives: ['Glycolic Acid'], avoidTags: ['Fragrance'], inci: 'Aqua, Glycolic Acid, Propanediol, Glycerin, Parfum', hypeClaim: '“Daily glow toner for everyone!”', reality: 'Use 2x/week PM only; contains fragrance & increases UV sensitivity.', markets: [{ name: 'Nykaa', price: 395, note: 'Sponsored top slot', trap: true }, { name: 'Amazon', price: 369, note: 'Organic', trap: false }, { name: 'Myntra', price: 395, note: 'Standard', trap: false }] },
+    ];
+
+    const BASE_INCI_DICT = {
+      'salicylic acid': { label: 'Salicylic Acid (BHA)', type: 'active', activeKey: 'Salicylic Acid', score: 12, note: 'Oil-soluble exfoliant that unclogs pores.' },
+      'glycolic acid': { label: 'Glycolic Acid (AHA)', type: 'active', activeKey: 'Glycolic Acid', score: 10, note: 'AHA resurfacer for tan & texture.' },
+      'lactic acid': { label: 'Lactic Acid (AHA)', type: 'active', activeKey: 'Glycolic Acid', score: 10, note: 'Gentle hydrating AHA.' },
+      'retinol': { label: 'Retinol', type: 'active', activeKey: 'Retinol', score: 14, note: 'PM retinoid for cell turnover.' },
+      'niacinamide': { label: 'Niacinamide (B3)', type: 'active', activeKey: 'Niacinamide', score: 12, note: 'Sebum control & barrier support.' },
+      'ascorbic acid': { label: 'Vitamin C (L-AA)', type: 'active', activeKey: 'Vitamin C', score: 12, note: 'Brightening antioxidant.' },
+      'vitamin c': { label: 'Vitamin C', type: 'active', activeKey: 'Vitamin C', score: 12, note: 'Antioxidant for tan & glow.' },
+      'benzoyl peroxide': { label: 'Benzoyl Peroxide', type: 'active', activeKey: 'Benzoyl Peroxide', score: 10, note: 'Antibacterial acne active.' },
+      'alpha arbutin': { label: 'Alpha Arbutin', type: 'active', activeKey: 'Alpha Arbutin', score: 10, note: 'Safe pigment & tan fader.' },
+      'ceramide np': { label: 'Ceramide NP', type: 'active', activeKey: 'Ceramides', score: 12, note: 'Restores lipid skin barrier.' },
+      'zinc pca': { label: 'Zinc PCA', type: 'active', activeKey: 'Zinc PCA', score: 8, note: 'Balances excess oil.' },
+      'zinc oxide': { label: 'Zinc Oxide (UV)', type: 'active', activeKey: 'Sunscreen SPF 50', score: 12, note: 'Broad-spectrum mineral UV filter.' },
+      'uvinul a plus': { label: 'Uvinul A Plus', type: 'active', activeKey: 'Sunscreen SPF 50', score: 12, note: 'Photostable UVA filter.' },
+      'climbazole': { label: 'Climbazole', type: 'active', activeKey: 'Climbazole', score: 12, note: 'Clinical anti-dandruff antifungal.' },
+      'piroctone olamine': { label: 'Piroctone Olamine', type: 'active', activeKey: 'Piroctone Olamine', score: 12, note: 'Gentle anti-dandruff agent.' },
+      'panthenol': { label: 'Panthenol (B5)', type: 'active', activeKey: 'Panthenol', score: 6, note: 'Soothing barrier humectant.' },
+      'centella asiatica': { label: 'Centella Asiatica', type: 'active', activeKey: 'Centella Asiatica', score: 8, note: 'Calms razor burn & redness.' },
+      'hyaluronic acid': { label: 'Hyaluronic Acid', type: 'active', score: 6, note: 'Hydrating humectant.' },
+      'squalane': { label: 'Squalane', type: 'active', score: 6, note: 'Lightweight non-comedogenic oil.' },
+      'glycerin': { label: 'Glycerin', type: 'active', score: 5, note: 'Reliable humectant.' },
+      'allantoin': { label: 'Allantoin', type: 'active', score: 5, note: 'Skin-soothing agent.' },
+      'parfum': { label: 'Parfum / Fragrance', type: 'irritant', avoidTag: 'Fragrance', score: -12, note: 'Sensitizer with zero clinical benefit.' },
+      'fragrance': { label: 'Fragrance', type: 'irritant', avoidTag: 'Fragrance', score: -12, note: 'Sensitizer with zero clinical benefit.' },
+      'sodium laureth sulfate': { label: 'SLES (Sulfate)', type: 'irritant', avoidTag: 'Sulfates (SLS/SLES)', score: -10, note: 'Strong foaming surfactant.' },
+      'sodium lauryl sulfate': { label: 'SLS (Harsh Sulfate)', type: 'irritant', avoidTag: 'Sulfates (SLS/SLES)', score: -15, note: 'Harsh detergent; dries scalp.' },
+      'alcohol denat': { label: 'Alcohol Denat', type: 'irritant', avoidTag: 'Alcohol Denat', score: -12, note: 'Drying solvent; triggers stinging.' },
+      'menthol': { label: 'Menthol', type: 'irritant', avoidTag: 'Essential Oils', score: -8, note: 'Irritating cooling agent.' },
+      'coconut oil': { label: 'Coconut Oil', type: 'irritant', avoidTag: 'Comedogenic Oils', score: -12, note: 'Pore-clogging (4/5 comedogenic).' },
+      'mineral oil': { label: 'Mineral Oil', type: 'caution', avoidTag: 'Comedogenic Oils', score: -6, note: 'Heavy occlusive in humid weather.' },
+      'methylparaben': { label: 'Methylparaben', type: 'caution', avoidTag: 'Parabens', score: -6, note: 'Flagged by paraben-free profiles.' },
+    };
+
+    const BASE_CLASH_RULES = [
+      { id: 'r1', a: 'Salicylic Acid', b: 'Retinol', severity: 'HIGH', msg: 'Barrier burn risk. Separate BHA to AM and Retinol to PM.' },
+      { id: 'r2', a: 'Glycolic Acid', b: 'Retinol', severity: 'HIGH', msg: 'Double exfoliation destroys barrier. Never layer together.' },
+      { id: 'r3', a: 'Salicylic Acid', b: 'Glycolic Acid', severity: 'HIGH', msg: 'AHA + BHA stacking causes over-exfoliation.' },
+      { id: 'r4', a: 'Retinol', b: 'Benzoyl Peroxide', severity: 'HIGH', msg: 'BPO oxidizes Retinol. Use BPO in AM, Retinol in PM.' },
+      { id: 'r5', a: 'Vitamin C', b: 'Benzoyl Peroxide', severity: 'MEDIUM', msg: 'Oxidation cancels Vitamin C efficacy.' },
+      { id: 'r6', a: 'Niacinamide', b: 'Salicylic Acid', severity: 'SYNERGY', msg: 'Synergistic oil control & barrier support.' },
+      { id: 'r7', a: 'Ceramides', b: 'Retinol', severity: 'SYNERGY', msg: 'Ceramides buffer retinoid dryness.' },
+    ];
+
+    const BASE_BADGES = [
+      { id: 'b1', name: 'Label Detective', emoji: '🔬', req: 120, desc: 'Scan & decode raw INCI ingredient lists.' },
+      { id: 'b2', name: 'Clash Guardian', emoji: '🛡️', req: 250, desc: 'Detect & resolve active routine conflicts.' },
+      { id: 'b3', name: 'Patch-Test Pro', emoji: '📋', req: 400, desc: 'Submit verified 14-day patch-test logs.' },
+      { id: 'b4', name: 'Zero-Hype Auditor', emoji: '⚖️', req: 600, desc: 'Flag misleading influencer claims.' },
+    ];
+
+    const ADDON_DEFS = [
+      { key: 'comparator', name: 'Side-by-Side Dupe Comparator', icon: 'fa-scale-balanced', desc: 'Compare 2–3 products on Truth Score, ₹/ml, actives & annual savings.' },
+      { key: 'quiz', name: 'Smart 3-Step Routine Quiz', icon: 'fa-wand-magic-sparkles', desc: 'Auto-generate an unbiased AM/PM routine & apply to U3 in 1 click.' },
+      { key: 'pao', name: 'PAO & Shelf-Life Expiry Tracker', icon: 'fa-hourglass-half', desc: 'Track opened dates and 6M/12M/24M PAO countdowns.' },
+      { key: 'hydration', name: 'Hydration & SPF Re-Apply Tracker', icon: 'fa-droplet', desc: 'Daily water glasses counter & 2-hour SPF re-application check-in.' },
+      { key: 'savings', name: 'Student Savings vs Hype Calculator', icon: 'fa-piggy-bank', desc: 'Compare your routine cost against influencer-hyped luxury routines.' },
+      { key: 'diary', name: 'Skin & Hair Progress Diary', icon: 'fa-book-medical', desc: 'Log daily barrier score (1–5), trigger tags & progress notes.' },
+      { key: 'barcode', name: 'Barcode / Bottle Quick-Scan Sim', icon: 'fa-barcode', desc: 'Simulate scanning Indian bottles & send INCI directly to U2.' },
+    ];
+
+    const SCANNER_PRESETS = [
+      { label: 'Hype Sulfate Shampoo', name: 'Viral Herbal Shampoo', category: 'Haircare', mrp: 499, ml: 200, inci: 'Aqua, Sodium Lauryl Sulfate, Parfum, Mineral Oil, Methylparaben' },
+      { label: 'Minimalist Niacinamide', name: 'Minimalist 10% Niacinamide', category: 'Skincare', mrp: 599, ml: 30, inci: 'Aqua, Niacinamide, Zinc PCA, Glycerin, Panthenol' },
+      { label: 'SPF 50 Matte Gel', name: "Re'equil Ultra Matte SPF 50", category: 'Sun Care', mrp: 695, ml: 50, inci: 'Cyclopentasiloxane, Zinc Oxide, Uvinul A Plus, Dimethicone' },
+      { label: '0.3% Retinol', name: 'Minimalist 0.3% Retinol', category: 'Skincare', mrp: 599, ml: 30, inci: 'Squalane, Retinol, Tocopherol, Ceramide NP' },
+      { label: 'Harsh Aftershave', name: 'IceBlast Aftershave', category: 'Grooming', mrp: 349, ml: 100, inci: 'Alcohol Denat, Aqua, Parfum, Menthol, Glycerin' },
+    ];
+
+    // ---------------------------------------------------------
+    // 2. STATE & LOCALSTORAGE
+    // ---------------------------------------------------------
+    const STORAGE_KEY = 'unsponsored_studio_v2';
+
+    function getDefaultState() {
+      const p1 = BASE_PERSONAS[0];
+      return {
+        activeTab: 'u1',
+        activeStudioTab: 'brand',
+        brand: { name: 'UNSPONSORED', tagline: 'Zero Paid Hype. Pure Ingredient Truth.' },
+        visual: {
+          bg: '#0D0D0D', card: '#16181B', accent: '#BFFF38', danger: '#E06D5B', text: '#F5F5F3',
+          font: "'Space Grotesk', sans-serif", zoom: 100, radius: 12, density: 'comfortable', dots: true,
+        },
+        navVisible: { u1: true, u2: true, u3: true, u4: true, addons: true, dtl: true },
+        personaId: p1.id,
+        customPersonas: [],
+        budgetCap: p1.budgetCap,
+        avoid: [...p1.avoid],
+        unitMode: 'ml',
+        categoryFilter: 'All',
+        safeOnly: false,
+        weights: { efficacy: 35, safety: 30, value: 20, reviews: 15 },
+        customInci: {},
+        customClashes: [],
+        customProducts: [],
+        customBadges: [],
+        amIds: [...p1.defaultAm],
+        pmIds: [...p1.defaultPm],
+        points: 145,
+        flaggedIds: [],
+        patchLogs: [{ product: "Re'equil Ultra Matte Dry Touch SPF 50", outcome: 'No Irritation — Safe', note: 'Zero white cast in humid Delhi weather.', date: 'Dec 18' }],
+        activityLog: [{ text: 'Profile calibrated to P1 · Ashish', pts: '+145', time: 'Init' }],
+        addonsEnabled: { comparator: true, quiz: true, pao: true, hydration: true, savings: true, diary: true, barcode: true },
+        addonData: {
+          compareIds: ['p1', 'p9', 'p5'],
+          paoItems: [{ id: 'pao1', name: 'Minimalist 10% Niacinamide', opened: '2026-08-15', paoMonths: 6 }],
+          waterGlasses: 4,
+          spfChecks: 1,
+          hypeBaseline: 3200,
+          diaryEntries: [{ date: '2026-12-26', score: 4, tags: 'Low Oil, Good SPF', note: 'Barrier feels calm after switching to Simple face wash.' }],
+        },
+        customWidgets: [],
+      };
+    }
+
+    let state = loadState();
+    let dpdpConfirmStep = false;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return getDefaultState();
+        const parsed = JSON.parse(raw);
+        return {
+          ...getDefaultState(),
+          ...parsed,
+          brand: { ...getDefaultState().brand, ...(parsed.brand || {}) },
+          visual: { ...getDefaultState().visual, ...(parsed.visual || {}) },
+          navVisible: { ...getDefaultState().navVisible, ...(parsed.navVisible || {}) },
+          weights: { ...getDefaultState().weights, ...(parsed.weights || {}) },
+          addonsEnabled: { ...getDefaultState().addonsEnabled, ...(parsed.addonsEnabled || {}) },
+          addonData: { ...getDefaultState().addonData, ...(parsed.addonData || {}) },
+        };
+      } catch (e) {
+        return getDefaultState();
+      }
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    // ---------------------------------------------------------
+    // 3. CORE COMPUTATION HELPERS
+    // ---------------------------------------------------------
+    function getAllProducts() { return [...state.customProducts, ...BASE_CATALOG]; }
+    function getProductById(id) { return getAllProducts().find((p) => p.id === id); }
+    function getAllPersonas() { return [...state.customPersonas, ...BASE_PERSONAS]; }
+    function getAllClashes() { return [...state.customClashes, ...BASE_CLASH_RULES]; }
+    function getAllInciDict() { return { ...BASE_INCI_DICT, ...state.customInci }; }
+    function getAllBadges() { return [...BASE_BADGES, ...state.customBadges]; }
+
+    function computeTruthScore(p) {
+      const s = p.scores || { efficacy: 88, safety: 88, value: 85, reviews: 86 };
+      const w = state.weights;
+      const sum = (w.efficacy + w.safety + w.value + w.reviews) || 1;
+      return Math.round((s.efficacy * w.efficacy + s.safety * w.safety + s.value * w.value + s.reviews * w.reviews) / sum);
+    }
+
+    function formatUnitPrice(mrp, ml) {
+      if (!ml || ml <= 0) return '—';
+      return state.unitMode === '10ml' ? `₹${((mrp / ml) * 10).toFixed(1)}/10ml` : `₹${(mrp / ml).toFixed(2)}/ml`;
+    }
+
+    function addPoints(amount, reason) {
+      state.points += amount;
+      const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      state.activityLog.unshift({ text: reason, pts: `+${amount}`, time });
+      if (state.activityLog.length > 25) state.activityLog.pop();
+      saveState();
+      updateHeaderStats();
+      showToast(`${reason} (+${amount} pts)`, 'lime');
+    }
+
+    function evaluateShelfClashes(ids) {
+      const prods = ids.map(getProductById).filter(Boolean);
+      const actives = new Set(prods.flatMap((p) => (p.actives || []).map((a) => a.toLowerCase())));
+      const conflicts = [];
+      const synergies = [];
+      getAllClashes().forEach((r) => {
+        if (actives.has(r.a.toLowerCase()) && actives.has(r.b.toLowerCase())) {
+          if (r.severity === 'SYNERGY') synergies.push(r);
+          else conflicts.push(r);
+        }
+      });
+      return { conflicts, synergies };
+    }
+
+    function checkProductSafety(p) {
+      const avoidLower = state.avoid.map((a) => a.toLowerCase());
+      const avoidHit = (p.avoidTags || []).find((t) => avoidLower.includes(t.toLowerCase())) ||
+        (p.inci || '').split(',').map((s) => s.trim()).find((ing) => avoidLower.some((av) => ing.toLowerCase().includes(av)));
+      if (avoidHit) return { status: 'avoid', label: `Avoid Flag: ${avoidHit}` };
+
+      const amAct = new Set(state.amIds.map(getProductById).filter(Boolean).flatMap((x) => (x.actives || []).map((a) => a.toLowerCase())));
+      const pmAct = new Set(state.pmIds.map(getProductById).filter(Boolean).flatMap((x) => (x.actives || []).map((a) => a.toLowerCase())));
+      for (const act of (p.actives || []).map((a) => a.toLowerCase())) {
+        for (const r of getAllClashes()) {
+          if (r.severity === 'SYNERGY') continue;
+          const other = r.a.toLowerCase() === act ? r.b.toLowerCase() : r.b.toLowerCase() === act ? r.a.toLowerCase() : null;
+          if (!other) continue;
+          if (pmAct.has(other)) return { status: 'clash', label: `CLASH with ${r.a.toLowerCase() === act ? r.b : r.a} in PM` };
+          if (amAct.has(other)) return { status: 'clash', label: `CLASH with ${r.a.toLowerCase() === act ? r.b : r.a} in AM` };
+        }
+      }
+      return { status: 'safe', label: 'Safe for your profile & shelf' };
+    }
+
+    // ---------------------------------------------------------
+    // 4. APPLY VISUAL CUSTOMIZATIONS TO CSS VARIABLES
+    // ---------------------------------------------------------
+    function hexToLum(hex) {
+      const c = hex.replace('#', '');
+      const r = parseInt(c.substr(0, 2), 16) / 255;
+      const g = parseInt(c.substr(2, 2), 16) / 255;
+      const b = parseInt(c.substr(4, 2), 16) / 255;
+      return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    }
+
+    function applyVisuals() {
+      const v = state.visual;
+      const root = document.documentElement;
+      const isLightBg = hexToLum(v.bg) > 0.5;
+      const isLightAccent = hexToLum(v.accent) > 0.45;
+
+      root.style.setProperty('--bg-canvas', v.bg);
+      root.style.setProperty('--bg-card', v.card);
+      root.style.setProperty('--bg-elevated', isLightBg ? 'rgba(0,0,0,0.05)' : 'rgba(255,255,255,0.05)');
+      root.style.setProperty('--border-subtle', isLightBg ? 'rgba(0,0,0,0.14)' : 'rgba(255,255,255,0.13)');
+      root.style.setProperty('--text-primary', v.text);
+      root.style.setProperty('--text-secondary', isLightBg ? '#4B5056' : '#A1A7AE');
+      root.style.setProperty('--accent-lime', v.accent);
+      root.style.setProperty('--accent-lime-text', isLightAccent ? '#0D0D0D' : '#FFFFFF');
+      root.style.setProperty('--accent-rust', v.danger);
+      root.style.setProperty('--accent-safe-bg', v.accent + '22');
+      root.style.setProperty('--accent-rust-bg', v.danger + '22');
+      root.style.setProperty('--dot-color', isLightBg ? 'rgba(0,0,0,0.12)' : 'rgba(255,255,255,0.09)');
+      root.style.setProperty('--font-main', v.font);
+      root.style.setProperty('--ui-zoom', (16 * (v.zoom / 100)).toFixed(2) + 'px');
+      root.style.setProperty('--radius-card', v.radius + 'px');
+      const padMap = { compact: '14px', comfortable: '20px', spacious: '28px' };
+      root.style.setProperty('--card-pad', padMap[v.density] || '20px');
+
+      document.body.classList.toggle('no-dots', !v.dots);
+
+      // Brand
+      document.getElementById('brand-name-display').textContent = state.brand.name || 'UNSPONSORED';
+      document.getElementById('brand-tagline-display').textContent = state.brand.tagline || '';
+      document.getElementById('brand-monogram').textContent = (state.brand.name || 'UN').slice(0, 2).toUpperCase();
+    }
+
+    // ---------------------------------------------------------
+    // 5. NAVIGATION RENDERING
+    // ---------------------------------------------------------
+    const NAV_ITEMS = [
+      { id: 'u1', label: 'U1 · Explore', short: 'Explore', icon: 'fa-compass' },
+      { id: 'u2', label: 'U2 · Scanner', short: 'Scanner', icon: 'fa-flask' },
+      { id: 'u3', label: 'U3 · Routine', short: 'Routine', icon: 'fa-shield-halved' },
+      { id: 'u4', label: 'U4 · Badges', short: 'Badges', icon: 'fa-award' },
+      { id: 'addons', label: 'Add-Ons Hub', short: 'Add-Ons', icon: 'fa-puzzle-piece' },
+      { id: 'dtl', label: 'DTL Metrics', short: 'DTL', icon: 'fa-chart-line' },
+    ];
+
+    function renderNavigation() {
+      const visible = NAV_ITEMS.filter((n) => state.navVisible[n.id] !== false);
+      const clashes = evaluateShelfClashes(state.amIds).conflicts.length + evaluateShelfClashes(state.pmIds).conflicts.length;
+      const enabledAddons = Object.values(state.addonsEnabled).filter(Boolean).length + state.customWidgets.length;
+
+      document.getElementById('desktop-nav').innerHTML = visible.map((n) => {
+        const active = state.activeTab === n.id;
+        const badge = n.id === 'u3' && clashes > 0
+          ? `<span class="font-mono text-[10px] px-1.5 py-0.5 rounded-full font-bold" style="background:var(--accent-rust);color:#fff;">${clashes}</span>`
+          : n.id === 'addons'
+          ? `<span class="font-mono text-[10px] px-1.5 py-0.5 rounded-full" style="background:var(--bg-elevated);color:var(--accent-lime);">${enabledAddons}</span>`
+          : '';
+        return `<button onclick="switchTab('${n.id}')" class="px-3 py-2 rounded-lg text-xs font-semibold transition flex items-center gap-1.5" style="background:${active ? 'var(--accent-lime)' : 'transparent'};color:${active ? 'var(--accent-lime-text)' : 'var(--text-primary)'};">
+          <i class="fa-solid ${n.icon}"></i>${n.label}${badge}
+        </button>`;
+      }).join('');
+
+      document.getElementById('mobile-nav').innerHTML = `<div class="grid gap-1 text-center" style="grid-template-columns: repeat(${Math.min(visible.length + 1, 7)}, minmax(0, 1fr));">
+        ${visible.map((n) => {
+          const active = state.activeTab === n.id;
+          return `<button onclick="switchTab('${n.id}')" class="flex flex-col items-center justify-center py-1 rounded-lg text-[10px] font-semibold" style="color:${active ? 'var(--accent-lime)' : 'var(--text-secondary)'};">
+            <i class="fa-solid ${n.icon} text-sm mb-0.5"></i>${n.short}
+          </button>`;
+        }).join('')}
+        <button onclick="switchTab('studio')" class="flex flex-col items-center justify-center py-1 rounded-lg text-[10px] font-semibold" style="color:${state.activeTab === 'studio' ? 'var(--accent-lime)' : 'var(--text-secondary)'};">
+          <i class="fa-solid fa-sliders text-sm mb-0.5"></i>Studio
+        </button>
+      </div>`;
+    }
+
+    function updateHeaderStats() {
+      document.getElementById('header-points').textContent = state.points;
+      const uniqueIds = [...new Set([...state.amIds, ...state.pmIds])];
+      const spend = uniqueIds.reduce((s, id) => s + (getProductById(id)?.mrp || 0), 0);
+      const pill = document.getElementById('header-budget-pill');
+      pill.textContent = `₹${spend}/₹${state.budgetCap}`;
+      pill.style.color = spend > state.budgetCap ? 'var(--accent-rust)' : 'var(--accent-lime)';
+    }
+
+    function switchTab(tabId) {
+      state.activeTab = tabId;
+      saveState();
+      document.querySelectorAll('.app-view').forEach((el) => el.classList.add('hidden'));
+      const el = document.getElementById(`view-${tabId}`);
+      if (el) el.classList.remove('hidden');
+      renderNavigation();
+      if (tabId === 'u1') renderCatalog();
+      if (tabId === 'u2') renderScannerPresets();
+      if (tabId === 'u3') renderRoutineView();
+      if (tabId === 'u4') renderBadgesView();
+      if (tabId === 'addons') renderAddonsHub();
+      if (tabId === 'studio') openStudioTab(state.activeStudioTab || 'brand');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openStudioTab(stab) {
+      state.activeStudioTab = stab;
+      if (state.activeTab !== 'studio') switchTab('studio');
+      saveState();
+      document.querySelectorAll('.studio-pane').forEach((p) => p.classList.add('hidden'));
+      const target = document.getElementById(`stab-${stab}`);
+      if (target) target.classList.remove('hidden');
+      document.querySelectorAll('.stab-btn').forEach((b) => {
+        const active = b.dataset.stab === stab;
+        b.style.background = active ? 'var(--accent-lime)' : 'var(--bg-elevated)';
+        b.style.color = active ? 'var(--accent-lime-text)' : 'var(--text-primary)';
+        b.style.border = '1px solid var(--border-subtle)';
+      });
+      renderStudioControls();
+    }
+
+    // ---------------------------------------------------------
+    // 6. RENDER U1: EXPLORE FEED
+    // ---------------------------------------------------------
+    function toggleSafeOnly() { state.safeOnly = !state.safeOnly; saveState(); renderCatalog(); }
+    function toggleUnitMode() { state.unitMode = state.unitMode === 'ml' ? '10ml' : 'ml'; saveState(); renderCatalog(); }
+    function setCategory(c) { state.categoryFilter = c; saveState(); renderCatalog(); }
+
+    function renderCatalog() {
+      // Render pinned custom widgets on U1
+      renderCustomWidgets('u1', 'u1-pinned-widgets');
+
+      const activeP = getAllPersonas().find((p) => p.id === state.personaId) || BASE_PERSONAS[0];
+      document.getElementById('u1-active-persona-chip').textContent = `Active: ${activeP.id} · ${activeP.name} · Cap ₹${state.budgetCap}`;
+      document.getElementById('u1-unit-indicator').textContent = state.unitMode === '10ml' ? '₹/10ml' : '₹/ml';
+      document.getElementById('u1-unit-btn').textContent = state.unitMode === '10ml' ? '₹/10ml' : '₹/ml';
+
+      const cats = ['All', 'Skincare', 'Haircare', 'Sun Care', 'Grooming'];
+      document.getElementById('u1-category-pills').innerHTML = cats.map((c) => {
+        const act = state.categoryFilter === c;
+        return `<button onclick="setCategory('${c}')" class="px-3 py-1.5 rounded-lg text-xs font-mono font-bold transition" style="background:${act ? 'var(--accent-lime)' : 'var(--bg-elevated)'};color:${act ? 'var(--accent-lime-text)' : 'var(--text-primary)'};border:1px solid var(--border-subtle);">${c}</button>`;
+      }).join('');
+
+      const safeBtn = document.getElementById('u1-safe-only-btn');
+      safeBtn.style.background = state.safeOnly ? 'var(--accent-lime)' : 'var(--bg-elevated)';
+      safeBtn.style.color = state.safeOnly ? 'var(--accent-lime-text)' : 'var(--text-primary)';
+      safeBtn.style.borderColor = state.safeOnly ? 'var(--accent-lime)' : 'var(--border-subtle)';
+
+      const q = (document.getElementById('u1-search').value || '').toLowerCase().trim();
+      const sortBy = document.getElementById('u1-sort').value;
+
+      let list = getAllProducts().map((p) => ({ ...p, liveTruth: computeTruthScore(p) })).filter((p) => {
+        if (state.categoryFilter !== 'All' && p.category !== state.categoryFilter) return false;
+        if (q && !`${p.name} ${p.brand} ${p.category} ${p.verdict} ${p.inci}`.toLowerCase().includes(q)) return false;
+        if (state.safeOnly && checkProductSafety(p).status !== 'safe') return false;
+        return true;
+      });
+
+      if (sortBy === 'truth') list.sort((a, b) => b.liveTruth - a.liveTruth);
+      if (sortBy === 'unit') list.sort((a, b) => a.mrp / a.ml - b.mrp / b.ml);
+      if (sortBy === 'mrp') list.sort((a, b) => a.mrp - b.mrp);
+
+      document.getElementById('u1-result-count').textContent = `Showing ${list.length} product${list.length === 1 ? '' : 's'}`;
+
+      const grid = document.getElementById('u1-product-grid');
+      if (!list.length) {
+        grid.innerHTML = `<div class="col-span-full surface-card text-center py-10 space-y-2"><p class="font-bold">No products match your filters.</p><button onclick="state.safeOnly=false;state.categoryFilter='All';document.getElementById('u1-search').value='';renderCatalog();" class="btn-outline px-4 py-2 text-xs font-mono">Reset Filters</button></div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map((p) => {
+        const safety = checkProductSafety(p);
+        const inAm = state.amIds.includes(p.id);
+        const inPm = state.pmIds.includes(p.id);
+        const flagged = state.flaggedIds.includes(p.id);
+        return `
+          <article class="surface-card flex flex-col justify-between gap-4 hover:border-[var(--accent-lime)] transition">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-[11px] px-2 py-0.5 rounded surface-elevated uppercase">${p.category}</span>
+                <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg" style="background:var(--accent-safe-bg);color:var(--accent-lime);">TRUTH ${p.liveTruth}/100</span>
+              </div>
+              <div>
+                <div class="font-mono text-xs text-muted">${p.brand}</div>
+                <h3 class="font-bold text-lg leading-snug mt-0.5">${p.name}</h3>
+                <p class="text-xs text-muted mt-1">${p.verdict}</p>
+              </div>
+              <div class="${safety.status === 'safe' ? 'pill-safe' : 'pill-danger'} px-3 py-1.5 rounded-lg text-xs font-mono font-bold flex items-center gap-2">
+                <i class="fa-solid ${safety.status === 'safe' ? 'fa-circle-check' : 'fa-triangle-exclamation'}"></i>
+                <span class="truncate">${safety.label}</span>
+              </div>
+              <div class="surface-elevated p-3 flex items-center justify-between gap-2">
+                <div>
+                  <div class="font-mono text-lg font-bold leading-none">₹${p.mrp} <span class="text-xs font-normal text-muted">/${p.ml}ml</span></div>
+                  <div class="font-mono text-xs text-lime font-bold mt-1">${formatUnitPrice(p.mrp, p.ml)}</div>
+                </div>
+                <button onclick="openMarketModal('${p.id}')" class="btn-outline px-2.5 py-1.5 text-[11px] font-mono font-bold">Compare Ads</button>
+              </div>
+              <details class="surface-elevated px-3 py-2 text-xs">
+                <summary class="cursor-pointer font-mono font-bold text-muted select-none flex items-center justify-between">
+                  <span><i class="fa-solid fa-bullhorn text-rust mr-1.5"></i>Hype Claims vs. Reality</span>
+                  <i class="fa-solid fa-chevron-down text-[10px]"></i>
+                </summary>
+                <div class="pt-2 mt-2 border-t border-subtle space-y-1">
+                  <p><strong class="text-rust">Claim:</strong> ${p.hypeClaim || '—'}</p>
+                  <p><strong class="text-lime">Reality:</strong> ${p.reality || '—'}</p>
+                </div>
+              </details>
+            </div>
+            <div class="space-y-2 pt-2 border-t border-subtle">
+              <div class="grid grid-cols-2 gap-2">
+                <button onclick="toggleRoutineItem('${p.id}','am')" class="${inAm ? 'btn-lime' : 'btn-outline'} py-2 text-xs font-mono font-bold">${inAm ? '✓ In AM' : '+ Add AM'}</button>
+                <button onclick="toggleRoutineItem('${p.id}','pm')" class="${inPm ? 'btn-lime' : 'btn-outline'} py-2 text-xs font-mono font-bold">${inPm ? '✓ In PM' : '+ Add PM'}</button>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <button onclick="inspectProductInci('${p.id}')" class="btn-outline py-1.5 text-[11px] font-mono"><i class="fa-solid fa-flask mr-1"></i>Scan INCI</button>
+                <button onclick="flagHypeClaim('${p.id}')" ${flagged ? 'disabled' : ''} class="btn-outline py-1.5 text-[11px] font-mono ${flagged ? 'opacity-50' : ''}"><i class="fa-solid fa-flag text-rust mr-1"></i>${flagged ? 'Flagged' : 'Flag (+30)'}</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function toggleRoutineItem(id, slot) {
+      const p = getProductById(id);
+      if (!p) return;
+      const key = slot === 'am' ? 'amIds' : 'pmIds';
+      if (state[key].includes(id)) {
+        state[key] = state[key].filter((x) => x !== id);
+        showToast(`Removed ${p.name} from ${slot.toUpperCase()}`, 'rust');
+      } else {
+        state[key].push(id);
+        showToast(`Added ${p.name} to ${slot.toUpperCase()}`, 'lime');
+      }
+      saveState();
+      renderAll();
+    }
+
+    function flagHypeClaim(id) {
+      if (state.flaggedIds.includes(id)) return;
+      state.flaggedIds.push(id);
+      addPoints(30, 'Flagged misleading hype claim');
+      renderCatalog();
+    }
+
+    function openMarketModal(id) {
+      const p = getProductById(id);
+      if (!p) return;
+      document.getElementById('modal-title').textContent = p.name;
+      document.getElementById('modal-body').innerHTML = `
+        <div class="space-y-2.5">
+          ${(p.markets || [{ name: 'Direct MRP', price: p.mrp, note: 'Custom product', trap: false }]).map((m) => `
+            <div class="surface-elevated p-3 flex items-center justify-between gap-2">
+              <div>
+                <div class="font-bold text-sm flex items-center gap-2">${m.name} ${m.trap ? '<span class="pill-danger text-[10px] font-mono px-1.5 py-0.5 rounded">AD TRAP</span>' : '<span class="pill-safe text-[10px] font-mono px-1.5 py-0.5 rounded">CLEAN</span>'}</div>
+                <div class="text-xs text-muted">${m.note}</div>
+              </div>
+              <div class="text-right font-mono"><div class="font-bold">₹${m.price}</div><div class="text-[11px] text-lime">${formatUnitPrice(m.price, p.ml)}</div></div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+      document.getElementById('modal-backdrop').classList.remove('hidden');
+    }
+
+    function closeModal() { document.getElementById('modal-backdrop').classList.add('hidden'); }
+
+    function inspectProductInci(id) {
+      const p = getProductById(id);
+      if (!p) return;
+      document.getElementById('u2-name').value = p.name;
+      document.getElementById('u2-category').value = p.category;
+      document.getElementById('u2-mrp').value = p.mrp;
+      document.getElementById('u2-ml').value = p.ml;
+      document.getElementById('u2-inci-input').value = p.inci;
+      switchTab('u2');
+      runInciScanner(false);
+    }
+
+    // ---------------------------------------------------------
+    // 7. RENDER U2: INCI SCANNER
+    // ---------------------------------------------------------
+    let lastScannedObj = null;
+
+    function renderScannerPresets() {
+      document.getElementById('u2-preset-buttons').innerHTML = SCANNER_PRESETS.map((pr, i) =>
+        `<button onclick="loadScannerPreset(${i})" class="btn-outline px-2.5 py-1.5 text-xs font-mono">${pr.label}</button>`
+      ).join('');
+      if (!document.getElementById('u2-inci-input').value.trim()) loadScannerPreset(0);
+      else runInciScanner(false);
+    }
+
+    function loadScannerPreset(idx) {
+      const pr = SCANNER_PRESETS[idx];
+      document.getElementById('u2-name').value = pr.name;
+      document.getElementById('u2-category').value = pr.category;
+      document.getElementById('u2-mrp').value = pr.mrp;
+      document.getElementById('u2-ml').value = pr.ml;
+      document.getElementById('u2-inci-input').value = pr.inci;
+      runInciScanner(false);
+    }
+
+    function runInciScanner(awardPts) {
+      const name = document.getElementById('u2-name').value.trim() || 'Scanned Product';
+      const category = document.getElementById('u2-category').value;
+      const mrp = Math.max(50, Number(document.getElementById('u2-mrp').value) || 399);
+      const ml = Math.max(5, Number(document.getElementById('u2-ml').value) || 50);
+      const raw = document.getElementById('u2-inci-input').value.trim();
+      const dict = getAllInciDict();
+
+      const tokens = raw.split(/[,;\n]+/).map((s) => s.trim()).filter(Boolean);
+      let score = 78;
+      const actives = [], activeKeys = [], irritants = [], avoidTags = [];
+
+      tokens.forEach((t) => {
+        const hit = dict[t.toLowerCase()];
+        if (hit) {
+          score += hit.score;
+          if (hit.type === 'active') {
+            actives.push(hit);
+            if (hit.activeKey && !activeKeys.includes(hit.activeKey)) activeKeys.push(hit.activeKey);
+          } else {
+            irritants.push(hit);
+            if (hit.avoidTag && !avoidTags.includes(hit.avoidTag)) avoidTags.push(hit.avoidTag);
+          }
+        }
+      });
+      score = Math.max(25, Math.min(98, score));
+
+      const tempProd = {
+        id: 'scan_' + Date.now(), name, brand: 'INCI Scan', category, mrp, ml,
+        scores: { efficacy: score, safety: Math.max(30, 95 - irritants.length * 14), value: 85, reviews: 85 },
+        verdict: irritants.length ? `Flagged ${irritants.length} irritant/caution ingredient(s).` : `Clean formula with ${actives.length} verified active(s).`,
+        actives: activeKeys, avoidTags, inci: raw, hypeClaim: 'Custom scanned label', reality: 'Decoded live by UNSPONSORED INCI Engine.',
+      };
+      lastScannedObj = tempProd;
+      const safety = checkProductSafety(tempProd);
+      if (awardPts) addPoints(25, `INCI Scan: ${name}`);
+
+      document.getElementById('u2-results-panel').innerHTML = `
+        <div class="surface-card flex items-center justify-between gap-4">
+          <div>
+            <div class="font-mono text-xs text-muted">01 · OVERALL VERDICT</div>
+            <h3 class="font-bold text-xl mt-0.5">${name}</h3>
+            <p class="text-xs text-muted mt-1">${tempProd.verdict}</p>
+          </div>
+          <div class="font-mono text-3xl font-bold px-4 py-2 rounded-xl" style="background:${score >= 80 ? 'var(--accent-safe-bg)' : 'var(--accent-rust-bg)'};color:${score >= 80 ? 'var(--accent-lime)' : 'var(--accent-rust)'};">${score}/100</div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="surface-card space-y-2">
+            <div class="font-mono text-xs text-lime font-bold">02 · KEY ACTIVES (${actives.length})</div>
+            ${actives.length ? actives.map((a) => `<div class="surface-elevated p-2 text-xs"><strong>${a.label}</strong><div class="text-muted">${a.note}</div></div>`).join('') : '<p class="text-xs text-muted">No clinical actives detected.</p>'}
+          </div>
+          <div class="surface-card space-y-2">
+            <div class="font-mono text-xs text-rust font-bold">03 · SAFETY &amp; IRRITANT FLAGS (${irritants.length})</div>
+            ${irritants.length ? irritants.map((ir) => `<div class="surface-elevated p-2 text-xs"><strong>${ir.label}</strong><div class="text-muted">${ir.note}</div></div>`).join('') : '<div class="pill-safe p-2.5 rounded text-xs font-mono">✓ Zero harsh irritants detected.</div>'}
+          </div>
+          <div class="surface-card space-y-2">
+            <div class="font-mono text-xs text-muted font-bold">04 · PROFILE AVOID &amp; SHELF CLASH</div>
+            <div class="${safety.status === 'safe' ? 'pill-safe' : 'pill-danger'} p-2.5 rounded text-xs font-mono font-bold">${safety.label}</div>
+          </div>
+          <div class="surface-card space-y-2">
+            <div class="font-mono text-xs text-muted font-bold">05 · UNIT PRICE</div>
+            <div class="font-mono text-lg font-bold text-lime">${formatUnitPrice(mrp, ml)}</div>
+            <div class="flex gap-2 pt-1">
+              <button onclick="saveScannedToShelf('am')" class="btn-lime flex-1 py-1.5 text-xs font-mono">+ Save AM</button>
+              <button onclick="saveScannedToShelf('pm')" class="btn-outline flex-1 py-1.5 text-xs font-mono">+ Save PM</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function saveScannedToShelf(slot) {
+      if (!lastScannedObj) return;
+      state.customProducts.unshift(lastScannedObj);
+      state[slot === 'am' ? 'amIds' : 'pmIds'].push(lastScannedObj.id);
+      saveState();
+      renderAll();
+      showToast(`Saved "${lastScannedObj.name}" to ${slot.toUpperCase()}`, 'lime');
+      switchTab('u3');
+    }
+
+    // ---------------------------------------------------------
+    // 8. RENDER U3: CLASH & ROUTINE BUILDER
+    // ---------------------------------------------------------
+    function renderRoutineView() {
+      const amEval = evaluateShelfClashes(state.amIds);
+      const pmEval = evaluateShelfClashes(state.pmIds);
+      const allConflicts = [...amEval.conflicts.map((c) => ({ ...c, slot: 'AM' })), ...pmEval.conflicts.map((c) => ({ ...c, slot: 'PM' }))];
+
+      const uniqueIds = [...new Set([...state.amIds, ...state.pmIds])];
+      const totalSpend = uniqueIds.reduce((s, id) => s + (getProductById(id)?.mrp || 0), 0);
+      const pct = Math.min(100, Math.round((totalSpend / state.budgetCap) * 100));
+      const over = totalSpend > state.budgetCap;
+
+      document.getElementById('u3-budget-card').innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <div class="font-mono text-xs text-muted">MONTHLY ROUTINE BUDGET</div>
+            <div class="font-mono text-xl font-bold"><span class="${over ? 'text-rust' : 'text-lime'}">₹${totalSpend}</span> <span class="text-sm text-muted font-normal">/ ₹${state.budgetCap} cap</span></div>
+          </div>
+          <div class="${over ? 'pill-danger' : 'pill-safe'} px-3 py-1 rounded-lg text-xs font-mono font-bold">${over ? `⚠ Over by ₹${totalSpend - state.budgetCap}` : `✓ ₹${state.budgetCap - totalSpend} remaining`}</div>
+        </div>
+        <div class="w-full h-3 rounded-full overflow-hidden surface-elevated"><div class="h-full" style="width:${pct}%;background:${over ? 'var(--accent-rust)' : 'var(--accent-lime)'};"></div></div>
+      `;
+
+      document.getElementById('u3-clash-alerts').innerHTML = allConflicts.length === 0
+        ? `<div class="pill-safe p-4 rounded-xl text-xs sm:text-sm font-mono font-bold"><i class="fa-solid fa-shield-check mr-2"></i>Zero chemical clashes detected across your AM &amp; PM shelves!</div>`
+        : allConflicts.map((c) => `
+            <div class="pill-danger p-4 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div><div class="font-mono text-xs font-bold">${c.severity} CLASH IN ${c.slot} · ${c.a} + ${c.b}</div><p class="text-xs mt-0.5" style="color:var(--text-primary);">${c.msg}</p></div>
+              <button onclick="autoFixRoutine()" class="btn-lime px-3 py-1.5 text-xs font-mono shrink-0">Auto-Fix</button>
+            </div>
+          `).join('');
+
+      renderShelfList('am', state.amIds, 'u3-am-list', 'u3-am-count');
+      renderShelfList('pm', state.pmIds, 'u3-pm-list', 'u3-pm-count');
+
+      const rules = getAllClashes();
+      document.getElementById('u3-rules-count').textContent = `${rules.length} active rules`;
+      document.getElementById('u3-matrix-grid').innerHTML = rules.map((r) => `
+        <div class="surface-elevated p-3 space-y-1">
+          <div class="flex items-center justify-between gap-2">
+            <strong class="text-xs sm:text-sm">${r.a} + ${r.b}</strong>
+            <span class="${r.severity === 'SYNERGY' ? 'pill-safe' : 'pill-danger'} text-[10px] font-mono px-1.5 py-0.5 rounded font-bold">${r.severity}</span>
+          </div>
+          <p class="text-xs text-muted">${r.msg}</p>
+        </div>
+      `).join('');
+    }
+
+    function renderShelfList(slot, ids, elId, cntId) {
+      document.getElementById(cntId).textContent = `${ids.length} item${ids.length === 1 ? '' : 's'}`;
+      const other = slot === 'am' ? 'pm' : 'am';
+      document.getElementById(elId).innerHTML = ids.length === 0
+        ? `<div class="surface-elevated p-5 text-center text-xs text-muted">Empty ${slot.toUpperCase()} shelf.</div>`
+        : ids.map((id) => {
+            const p = getProductById(id);
+            if (!p) return '';
+            return `<div class="surface-elevated p-3 flex items-center justify-between gap-2">
+              <div class="min-w-0"><div class="font-bold text-sm truncate">${p.name}</div><div class="font-mono text-[11px] text-muted">₹${p.mrp} · ${(p.actives || []).join(', ') || 'Base'}</div></div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button onclick="moveShelfItem('${id}','${slot}','${other}')" class="btn-outline px-2 py-1 text-[11px] font-mono">→ ${other.toUpperCase()}</button>
+                <button onclick="toggleRoutineItem('${id}','${slot}')" class="btn-outline px-2 py-1 text-[11px] text-rust"><i class="fa-solid fa-trash"></i></button>
+              </div>
+            </div>`;
+          }).join('');
+    }
+
+    function moveShelfItem(id, from, to) {
+      const fk = from === 'am' ? 'amIds' : 'pmIds', tk = to === 'am' ? 'amIds' : 'pmIds';
+      state[fk] = state[fk].filter((x) => x !== id);
+      if (!state[tk].includes(id)) state[tk].push(id);
+      saveState();
+      renderAll();
+    }
+
+    function autoFixRoutine() {
+      const conflicts = evaluateShelfClashes(state.amIds).conflicts.length + evaluateShelfClashes(state.pmIds).conflicts.length;
+      if (!conflicts) { showToast('Zero clashes to fix!', 'lime'); return; }
+      const all = [...new Set([...state.amIds, ...state.pmIds])];
+      const newAm = [], newPm = [];
+      all.forEach((id) => {
+        const p = getProductById(id);
+        if (!p) return;
+        const acts = (p.actives || []).map((a) => a.toLowerCase());
+        if (acts.includes('retinol')) newPm.push(id);
+        else if (acts.includes('sunscreen spf 50') || acts.includes('salicylic acid') || acts.includes('vitamin c') || acts.includes('benzoyl peroxide')) newAm.push(id);
+        else { newAm.push(id); newPm.push(id); }
+      });
+      state.amIds = [...new Set(newAm)];
+      state.pmIds = [...new Set(newPm)];
+      saveState();
+      addPoints(40, 'Auto-fixed chemical clash schedule');
+      renderAll();
+    }
+
+    // ---------------------------------------------------------
+    // 9. RENDER U4: BADGES & LEDGER
+    // ---------------------------------------------------------
+    function renderBadgesView() {
+      document.getElementById('u4-points-big').textContent = state.points;
+      const badges = getAllBadges();
+      const unlocked = badges.filter((b) => state.points >= b.req);
+      document.getElementById('u4-rank-title').textContent = unlocked.length ? unlocked[unlocked.length - 1].name : 'Anti-Hype Rookie';
+
+      document.getElementById('u4-badges-grid').innerHTML = badges.map((b) => {
+        const done = state.points >= b.req;
+        const pct = Math.min(100, Math.round((state.points / b.req) * 100));
+        return `<div class="surface-card space-y-2.5 ${done ? 'border-[var(--accent-lime)]' : ''}">
+          <div class="flex items-center justify-between">
+            <span class="text-2xl">${b.emoji || '🏅'}</span>
+            <span class="font-mono text-xs font-bold ${done ? 'text-lime' : 'text-muted'}">${done ? 'UNLOCKED ✓' : `${b.req} PTS`}</span>
+          </div>
+          <div><h4 class="font-bold text-sm">${b.name}</h4><p class="text-xs text-muted mt-0.5">${b.desc}</p></div>
+          <div class="w-full h-2 rounded-full overflow-hidden surface-elevated"><div class="h-full" style="width:${pct}%;background:var(--accent-lime);"></div></div>
+        </div>`;
+      }).join('');
+
+      document.getElementById('patch-product').innerHTML = getAllProducts().map((p) => `<option value="${p.name}">${p.name}</option>`).join('');
+      document.getElementById('u4-patch-list').innerHTML = state.patchLogs.map((l) => `<div class="surface-elevated p-2.5 text-xs flex justify-between gap-2"><div><strong>${l.product}</strong> <span class="text-lime font-mono">(${l.outcome})</span><div class="text-muted">${l.note}</div></div><span class="font-mono text-[10px] text-muted">${l.date}</span></div>`).join('');
+      document.getElementById('u4-activity-log').innerHTML = state.activityLog.map((a) => `<div class="flex justify-between py-1 border-b border-subtle last:border-0"><span class="truncate pr-2">${a.text}</span><span class="text-lime font-bold">${a.pts}</span></div>`).join('');
+    }
+
+    function submitPatchTest(e) {
+      e.preventDefault();
+      const product = document.getElementById('patch-product').value;
+      const outcome = document.getElementById('patch-outcome').value;
+      const note = document.getElementById('patch-note').value.trim();
+      if (!note) return;
+      state.patchLogs.unshift({ product, outcome, note, date: new Date().toLocaleDateString('en-IN', { month: 'short', day: 'numeric' }) });
+      document.getElementById('patch-note').value = '';
+      addPoints(100, `14-day patch-test logged`);
+      renderBadgesView();
+    }
+
+    function exportRoutineReport(fmt) {
+      const data = { brand: state.brand.name, persona: state.personaId, budgetCap: state.budgetCap, am: state.amIds.map((id) => getProductById(id)?.name), pm: state.pmIds.map((id) => getProductById(id)?.name), points: state.points };
+      const txt = fmt === 'json' ? JSON.stringify(data, null, 2) : `${data.brand} ROUTINE REPORT\nPersona: ${data.persona} | Cap: ₹${data.budgetCap}\nAM: ${data.am.join(', ')}\nPM: ${data.pm.join(', ')}\nPoints: ${data.points}`;
+      downloadFile(`unsponsored_routine.${fmt}`, txt, fmt === 'json' ? 'application/json' : 'text/plain');
+      showToast(`Exported unsponsored_routine.${fmt}`, 'lime');
+    }
+
+    // ---------------------------------------------------------
+    // 10. ADD-ONS HUB (7 BUILT-IN + USER-CREATED WIDGETS)
+    // ---------------------------------------------------------
+    function renderAddonsHub() {
+      renderCustomWidgets('addons', 'addons-custom-widgets');
+      const container = document.getElementById('addons-builtin-container');
+      const en = state.addonsEnabled;
+      let html = '';
+
+      // 1. Side-by-Side Dupe Comparator
+      if (en.comparator) {
+        const prods = getAllProducts();
+        const cIds = state.addonData.compareIds;
+        const selected = cIds.map(getProductById).filter(Boolean);
+        const minCost = Math.min(...selected.map((p) => p.mrp));
+        html += `<div class="surface-card space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div><div class="font-mono text-xs text-lime font-bold">ADD-ON 01</div><h3 class="font-bold text-lg">Side-by-Side Dupe &amp; Product Comparator</h3></div>
+            <div class="flex flex-wrap gap-2">
+              ${[0, 1, 2].map((idx) => `<select onchange="setCompareId(${idx}, this.value)" class="px-2 py-1.5 text-xs input-field max-w-[160px]">
+                ${prods.map((p) => `<option value="${p.id}" ${cIds[idx] === p.id ? 'selected' : ''}>${p.name}</option>`).join('')}
+              </select>`).join('')}
+            </div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            ${selected.map((p) => {
+              const t = computeTruthScore(p);
+              const safety = checkProductSafety(p);
+              const annualDiff = (p.mrp - minCost) * 6;
+              return `<div class="surface-elevated p-4 space-y-2">
+                <div class="font-bold text-sm">${p.name}</div>
+                <div class="flex justify-between font-mono text-xs"><span class="text-muted">Truth Score</span><span class="text-lime font-bold">${t}/100</span></div>
+                <div class="flex justify-between font-mono text-xs"><span class="text-muted">Unit Cost</span><span class="font-bold">${formatUnitPrice(p.mrp, p.ml)}</span></div>
+                <div class="flex justify-between font-mono text-xs"><span class="text-muted">MRP</span><span>₹${p.mrp} (${p.ml}ml)</span></div>
+                <div class="text-xs text-muted"><strong>Actives:</strong> ${(p.actives || []).join(', ') || 'Base'}</div>
+                <div class="${safety.status === 'safe' ? 'pill-safe' : 'pill-danger'} px-2 py-1 rounded text-[11px] font-mono">${safety.label}</div>
+                <div class="font-mono text-[11px] ${annualDiff === 0 ? 'text-lime font-bold' : 'text-muted'}">${annualDiff === 0 ? '★ Best Annual Value' : `+₹${annualDiff}/yr vs cheapest`}</div>
+              </div>`;
+            }).join('')}
+          </div>
+        </div>`;
+      }
+
+      // 2. Smart 3-Step Routine Quiz Generator
+      if (en.quiz) {
+        html += `<div class="surface-card space-y-4">
+          <div><div class="font-mono text-xs text-lime font-bold">ADD-ON 02</div><h3 class="font-bold text-lg">Smart 3-Step Routine Quiz Generator</h3></div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div><label class="block font-mono text-xs text-muted mb-1">1. Primary Goal</label>
+              <select id="qz-goal" class="w-full px-3 py-2 text-sm input-field">
+                <option value="acne">Acne &amp; Oil Control</option>
+                <option value="tan">Sun Tan &amp; Brightening</option>
+                <option value="dandruff">Dandruff &amp; Scalp Care</option>
+                <option value="grooming">Razor Burn &amp; Sensitive</option>
+              </select>
+            </div>
+            <div><label class="block font-mono text-xs text-muted mb-1">2. Budget Tier</label>
+              <select id="qz-budget" class="w-full px-3 py-2 text-sm input-field">
+                <option value="tight">Student Tight (≤₹800)</option>
+                <option value="mid">Balanced (₹800–₹1500)</option>
+              </select>
+            </div>
+            <div class="flex items-end">
+              <button onclick="applyQuizRoutine()" class="btn-lime w-full h-10 text-xs font-mono">Generate &amp; Apply to U3</button>
+            </div>
+          </div>
+        </div>`;
+      }
+
+      // 3 & 4. PAO Expiry Tracker + Hydration & SPF Tracker
+      if (en.pao || en.hydration) {
+        html += `<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">`;
+        if (en.pao) {
+          html += `<div class="surface-card space-y-3">
+            <div><div class="font-mono text-xs text-lime font-bold">ADD-ON 03</div><h3 class="font-bold text-lg">PAO &amp; Shelf-Life Expiry Tracker</h3></div>
+            <form onsubmit="addPaoItem(event)" class="grid grid-cols-3 gap-2">
+              <input id="pao-name" type="text" required placeholder="Product" class="px-2.5 py-1.5 text-xs input-field" />
+              <input id="pao-date" type="date" required value="2026-10-01" class="px-2 py-1.5 text-xs font-mono input-field" />
+              <select id="pao-mo" class="px-2 py-1.5 text-xs font-mono input-field"><option value="6">6M PAO</option><option value="12">12M PAO</option><option value="24">24M PAO</option></select>
+              <button type="submit" class="col-span-3 btn-outline py-1.5 text-xs font-mono font-bold">+ Track Opened Bottle</button>
+            </form>
+            <div class="space-y-2 max-h-40 overflow-y-auto">
+              ${state.addonData.paoItems.map((it) => {
+                const exp = new Date(it.opened);
+                exp.setMonth(exp.getMonth() + Number(it.paoMonths));
+                const daysLeft = Math.ceil((exp - new Date()) / 86400000);
+                return `<div class="surface-elevated p-2.5 flex items-center justify-between text-xs">
+                  <div><strong>${it.name}</strong><div class="font-mono text-[10px] text-muted">Opened ${it.opened} · ${it.paoMonths}M PAO</div></div>
+                  <div class="flex items-center gap-2">
+                    <span class="font-mono font-bold ${daysLeft < 30 ? 'text-rust' : 'text-lime'}">${daysLeft > 0 ? `${daysLeft}d left` : 'EXPIRED'}</span>
+                    <button onclick="deletePaoItem('${it.id}')" class="text-rust"><i class="fa-solid fa-xmark"></i></button>
+                  </div>
+                </div>`;
+              }).join('')}
+            </div>
+          </div>`;
+        }
+        if (en.hydration) {
+          html += `<div class="surface-card space-y-4">
+            <div><div class="font-mono text-xs text-lime font-bold">ADD-ON 04</div><h3 class="font-bold text-lg">Hydration &amp; 2-Hour SPF Tracker</h3></div>
+            <div class="grid grid-cols-2 gap-3">
+              <div class="surface-elevated p-4 text-center space-y-2">
+                <div class="font-mono text-xs text-muted">WATER GLASSES</div>
+                <div class="font-mono text-3xl font-bold text-lime">${state.addonData.waterGlasses} / 8</div>
+                <div class="flex justify-center gap-2">
+                  <button onclick="bumpTracker('waterGlasses', -1)" class="btn-outline px-3 py-1 text-xs">-</button>
+                  <button onclick="bumpTracker('waterGlasses', 1)" class="btn-lime px-3 py-1 text-xs">+1 Glass</button>
+                </div>
+              </div>
+              <div class="surface-elevated p-4 text-center space-y-2">
+                <div class="font-mono text-xs text-muted">SPF RE-APPLIES</div>
+                <div class="font-mono text-3xl font-bold text-lime">${state.addonData.spfChecks} / 3</div>
+                <div class="flex justify-center gap-2">
+                  <button onclick="bumpTracker('spfChecks', -1)" class="btn-outline px-3 py-1 text-xs">-</button>
+                  <button onclick="bumpTracker('spfChecks', 1)" class="btn-lime px-3 py-1 text-xs">+ Reapply</button>
+                </div>
+              </div>
+            </div>
+          </div>`;
+        }
+        html += `</div>`;
+      }
+
+      // 5 & 6. Savings vs Hype Calculator + Skin Diary
+      if (en.savings || en.diary) {
+        html += `<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">`;
+        if (en.savings) {
+          const uniqueIds = [...new Set([...state.amIds, ...state.pmIds])];
+          const myCost = uniqueIds.reduce((s, id) => s + (getProductById(id)?.mrp || 0), 0);
+          const hypeCost = state.addonData.hypeBaseline || 3200;
+          const annualSave = Math.max(0, (hypeCost - myCost) * 6);
+          html += `<div class="surface-card space-y-3">
+            <div><div class="font-mono text-xs text-lime font-bold">ADD-ON 05</div><h3 class="font-bold text-lg">Student Savings vs. Influencer Hype</h3></div>
+            <div class="flex justify-between font-mono text-xs"><span>Typical Hype Routine Cost:</span><span class="text-rust font-bold">₹${hypeCost}</span></div>
+            <input type="range" min="1000" max="8000" step="200" value="${hypeCost}" oninput="state.addonData.hypeBaseline=Number(this.value);saveState();renderAddonsHub();" class="w-full accent-[#BFFF38]" />
+            <div class="surface-elevated p-4 flex items-center justify-between">
+              <div><div class="font-mono text-xs text-muted">YOUR UNSPONSORED SHELF</div><div class="font-mono text-xl font-bold">₹${myCost}</div></div>
+              <div class="text-right"><div class="font-mono text-xs text-muted">EST. ANNUAL SAVINGS</div><div class="font-mono text-2xl font-bold text-lime">₹${annualSave.toLocaleString('en-IN')}/yr</div></div>
+            </div>
+          </div>`;
+        }
+        if (en.diary) {
+          html += `<div class="surface-card space-y-3">
+            <div><div class="font-mono text-xs text-lime font-bold">ADD-ON 06</div><h3 class="font-bold text-lg">Personal Skin &amp; Hair Progress Diary</h3></div>
+            <form onsubmit="addDiaryEntry(event)" class="grid grid-cols-3 gap-2">
+              <select id="dy-score" class="px-2 py-1.5 text-xs font-mono input-field"><option value="5">Barrier 5/5</option><option value="4" selected>Barrier 4/5</option><option value="3">Barrier 3/5</option><option value="2">Barrier 2/5</option><option value="1">Barrier 1/5</option></select>
+              <input id="dy-tags" type="text" placeholder="Triggers (e.g. Humid)" class="col-span-2 px-2.5 py-1.5 text-xs input-field" />
+              <input id="dy-note" type="text" required placeholder="Daily note..." class="col-span-2 px-2.5 py-1.5 text-xs input-field" />
+              <button type="submit" class="btn-lime text-xs font-mono">Log Entry</button>
+            </form>
+            <div class="space-y-2 max-h-36 overflow-y-auto">
+              ${state.addonData.diaryEntries.map((d) => `<div class="surface-elevated p-2.5 text-xs"><div class="flex justify-between font-mono text-[11px]"><span class="text-lime font-bold">Score ${d.score}/5 · ${d.tags || 'General'}</span><span class="text-muted">${d.date}</span></div><p class="text-muted mt-0.5">${d.note}</p></div>`).join('')}
+            </div>
+          </div>`;
+        }
+        html += `</div>`;
+      }
+
+      // 7. Barcode Quick-Scan Simulator
+      if (en.barcode) {
+        html += `<div class="surface-card flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div><div class="font-mono text-xs text-lime font-bold">ADD-ON 07</div><h3 class="font-bold text-lg">Barcode / Bottle Quick-Scan Simulator</h3><p class="text-xs text-muted">Simulate scanning a bottle barcode and send its raw INCI directly into U2 Scanner.</p></div>
+          <div class="flex flex-wrap gap-2">
+            ${SCANNER_PRESETS.slice(0, 3).map((pr, i) => `<button onclick="simulateBarcode(${i})" class="btn-outline px-3 py-2 text-xs font-mono font-bold"><i class="fa-solid fa-barcode text-lime mr-1.5"></i>${pr.label}</button>`).join('')}
+          </div>
+        </div>`;
+      }
+
+      if (!html && !state.customWidgets.filter((w) => w.loc === 'addons').length) {
+        html = `<div class="surface-card text-center py-10 space-y-3"><p class="font-bold">All Add-Ons are currently turned OFF.</p><button onclick="openStudioTab('addons')" class="btn-lime px-4 py-2 text-xs font-mono">Enable Add-Ons in Studio</button></div>`;
+      }
+      container.innerHTML = html;
+    }
+
+    function setCompareId(idx, val) { state.addonData.compareIds[idx] = val; saveState(); renderAddonsHub(); }
+    function applyQuizRoutine() {
+      const g = document.getElementById('qz-goal').value;
+      const map = { acne: { am: ['p4', 'p2'], pm: ['p4', 'p1', 'p9'] }, tan: { am: ['p5', 'p2'], pm: ['p4', 'p6'] }, dandruff: { am: ['p3', 'p2'], pm: ['p7'] }, grooming: { am: ['p10', 'p2'], pm: ['p8', 'p6'] } };
+      state.amIds = [...map[g].am];
+      state.pmIds = [...map[g].pm];
+      saveState();
+      addPoints(20, 'Generated custom routine via Quiz');
+      switchTab('u3');
+    }
+    function addPaoItem(e) {
+      e.preventDefault();
+      state.addonData.paoItems.unshift({ id: 'pao_' + Date.now(), name: document.getElementById('pao-name').value.trim(), opened: document.getElementById('pao-date').value, paoMonths: Number(document.getElementById('pao-mo').value) });
+      saveState(); renderAddonsHub(); showToast('Added bottle to PAO Tracker', 'lime');
+    }
+    function deletePaoItem(id) { state.addonData.paoItems = state.addonData.paoItems.filter((x) => x.id !== id); saveState(); renderAddonsHub(); }
+    function bumpTracker(key, delta) { state.addonData[key] = Math.max(0, (state.addonData[key] || 0) + delta); saveState(); renderAddonsHub(); }
+    function addDiaryEntry(e) {
+      e.preventDefault();
+      state.addonData.diaryEntries.unshift({ date: new Date().toISOString().slice(0, 10), score: document.getElementById('dy-score').value, tags: document.getElementById('dy-tags').value.trim(), note: document.getElementById('dy-note').value.trim() });
+      saveState(); renderAddonsHub(); showToast('Progress diary entry logged', 'lime');
+    }
+    function simulateBarcode(idx) { switchTab('u2'); loadScannerPreset(idx); addPoints(15, 'Barcode Quick-Scan simulated'); }
+
+    // ---------------------------------------------------------
+    // 11. USER-CREATED CUSTOM WIDGETS RENDERER
+    // ---------------------------------------------------------
+    function renderCustomWidgets(loc, containerId) {
+      const el = document.getElementById(containerId);
+      if (!el) return;
+      const list = state.customWidgets.filter((w) => w.loc === loc);
+      el.innerHTML = list.map((w) => {
+        let body = '';
+        if (w.type === 'checklist') {
+          body = `<div class="space-y-1.5">${w.items.map((it, i) => `
+            <label class="flex items-center gap-2 text-xs cursor-pointer">
+              <input type="checkbox" ${it.done ? 'checked' : ''} onchange="toggleWidgetCheck('${w.id}',${i})" class="accent-[#BFFF38]" />
+              <span class="${it.done ? 'line-through text-muted' : ''}">${it.text}</span>
+            </label>`).join('')}</div>`;
+        } else if (w.type === 'counter') {
+          body = `<div class="flex items-center justify-between"><span class="font-mono text-2xl font-bold text-lime">${w.count}</span><div class="flex gap-2"><button onclick="bumpWidgetCount('${w.id}',-1)" class="btn-outline px-3 py-1 text-xs">-</button><button onclick="bumpWidgetCount('${w.id}',1)" class="btn-lime px-3 py-1 text-xs">+1</button></div></div>`;
+        } else if (w.type === 'goal') {
+          const pct = Math.min(100, Math.round((w.current / (w.target || 1)) * 100));
+          body = `<div class="space-y-2"><div class="flex justify-between font-mono text-xs"><span>${w.current} / ${w.target}</span><span class="text-lime font-bold">${pct}%</span></div><div class="w-full h-2.5 rounded-full overflow-hidden surface-elevated"><div class="h-full" style="width:${pct}%;background:var(--accent-lime);"></div></div><button onclick="bumpWidgetGoal('${w.id}')" class="btn-outline px-3 py-1 text-xs font-mono">+1 Progress</button></div>`;
+        } else {
+          body = `<p class="text-xs text-muted whitespace-pre-wrap">${w.note}</p>`;
+        }
+        return `<div class="surface-card space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div><span class="font-mono text-[10px] text-lime uppercase">CUSTOM WIDGET</span><h4 class="font-bold text-base">${w.title}</h4></div>
+            <button onclick="deleteCustomWidget('${w.id}')" class="text-xs text-rust"><i class="fa-solid fa-trash"></i></button>
+          </div>
+          ${body}
+        </div>`;
+      }).join('');
+    }
+
+    function toggleWidgetCheck(wid, idx) { const w = state.customWidgets.find((x) => x.id === wid); if (w) { w.items[idx].done = !w.items[idx].done; saveState(); renderAll(); } }
+    function bumpWidgetCount(wid, d) { const w = state.customWidgets.find((x) => x.id === wid); if (w) { w.count = Math.max(0, w.count + d); saveState(); renderAll(); } }
+    function bumpWidgetGoal(wid) { const w = state.customWidgets.find((x) => x.id === wid); if (w) { w.current = Math.min(w.target, w.current + 1); saveState(); renderAll(); } }
+    function deleteCustomWidget(wid) { state.customWidgets = state.customWidgets.filter((x) => x.id !== wid); saveState(); renderAll(); showToast('Custom widget deleted', 'rust'); }
+
+    // ---------------------------------------------------------
+    // 12. CUSTOMIZE STUDIO CONTROLS & ACTIONS
+    // ---------------------------------------------------------
+    function renderStudioControls() {
+      // Tab A
+      document.getElementById('st-brand-name').value = state.brand.name;
+      document.getElementById('st-brand-tagline').value = state.brand.tagline;
+      document.getElementById('col-bg').value = state.visual.bg;
+      document.getElementById('col-card').value = state.visual.card;
+      document.getElementById('col-accent').value = state.visual.accent;
+      document.getElementById('col-danger').value = state.visual.danger;
+      document.getElementById('col-text').value = state.visual.text;
+      document.getElementById('st-font').value = state.visual.font;
+      document.getElementById('st-zoom').value = state.visual.zoom;
+      document.getElementById('st-zoom-val').textContent = state.visual.zoom + '%';
+      document.getElementById('st-radius').value = state.visual.radius;
+      document.getElementById('st-radius-val').textContent = state.visual.radius + 'px';
+      document.getElementById('st-density').value = state.visual.density;
+      document.getElementById('st-dots-btn').textContent = `Dot-Grid: ${state.visual.dots ? 'ON' : 'OFF'}`;
+
+      // Tab B
+      document.getElementById('st-persona-list').innerHTML = getAllPersonas().map((p) => {
+        const act = state.personaId === p.id;
+        return `<button onclick="applyPersona('${p.id}')" class="w-full p-2.5 rounded-lg text-left flex items-center justify-between border transition" style="background:${act ? 'var(--accent-safe-bg)' : 'var(--bg-elevated)'};border-color:${act ? 'var(--accent-lime)' : 'var(--border-subtle)'};">
+          <div><div class="font-bold text-xs">${p.id} · ${p.name} (${p.age})</div><div class="text-[11px] text-muted">${p.skin} · ${p.hair}</div></div>
+          <span class="font-mono text-xs text-lime font-bold">₹${p.budgetCap}</span>
+        </button>`;
+      }).join('');
+
+      document.getElementById('st-active-avoid-chips').innerHTML = state.avoid.map((tag) =>
+        `<button onclick="removeAvoidTag('${tag}')" class="pill-danger px-2.5 py-1 rounded text-xs font-mono font-bold">✕ ${tag}</button>`
+      ).join('') || '<span class="text-xs text-muted">None</span>';
+
+      // Tab C
+      const w = state.weights;
+      const tot = (w.efficacy + w.safety + w.value + w.reviews) || 1;
+      document.getElementById('w-eff').value = w.efficacy; document.getElementById('w-eff-val').textContent = Math.round((w.efficacy / tot) * 100) + '%';
+      document.getElementById('w-saf').value = w.safety; document.getElementById('w-saf-val').textContent = Math.round((w.safety / tot) * 100) + '%';
+      document.getElementById('w-val').value = w.value; document.getElementById('w-val-val').textContent = Math.round((w.value / tot) * 100) + '%';
+      document.getElementById('w-rev').value = w.reviews; document.getElementById('w-rev-val').textContent = Math.round((w.reviews / tot) * 100) + '%';
+
+      document.getElementById('st-custom-inci-list').innerHTML = Object.entries(state.customInci).map(([k, v]) =>
+        `<div class="surface-elevated p-2 flex justify-between text-xs"><span><strong>${v.label}</strong> (${v.type})</span><button onclick="deleteCustomInci('${k}')" class="text-rust">✕</button></div>`
+      ).join('');
+      document.getElementById('st-custom-clash-list').innerHTML = state.customClashes.map((c) =>
+        `<div class="surface-elevated p-2 flex justify-between text-xs"><span><strong>${c.a} + ${c.b}</strong> (${c.severity})</span><button onclick="deleteCustomClash('${c.id}')" class="text-rust">✕</button></div>`
+      ).join('');
+
+      // Tab D
+      document.getElementById('st-custom-products-list').innerHTML = state.customProducts.map((p) =>
+        `<div class="surface-elevated p-2 flex justify-between text-xs"><span><strong>${p.name}</strong> (₹${p.mrp})</span><button onclick="deleteCustomProduct('${p.id}')" class="text-rust">Delete</button></div>`
+      ).join('');
+      document.getElementById('st-custom-badges-list').innerHTML = state.customBadges.map((b) =>
+        `<div class="surface-elevated p-2 flex justify-between text-xs"><span>${b.emoji} <strong>${b.name}</strong> (${b.req} pts)</span><button onclick="deleteCustomBadge('${b.id}')" class="text-rust">Delete</button></div>`
+      ).join('');
+
+      // Tab E
+      document.getElementById('st-addons-toggles').innerHTML = ADDON_DEFS.map((a) => {
+        const on = !!state.addonsEnabled[a.key];
+        return `<div class="surface-elevated p-3.5 flex flex-col justify-between gap-3">
+          <div>
+            <div class="flex items-center justify-between"><i class="fa-solid ${a.icon} text-lime"></i>
+              <button onclick="toggleAddon('${a.key}')" class="${on ? 'btn-lime' : 'btn-outline'} px-3 py-1 text-[11px] font-mono">${on ? 'ON' : 'OFF'}</button>
+            </div>
+            <h4 class="font-bold text-sm mt-2">${a.name}</h4>
+            <p class="text-xs text-muted mt-0.5">${a.desc}</p>
+          </div>
+        </div>`;
+      }).join('');
+
+      document.getElementById('st-custom-widgets-list').innerHTML = state.customWidgets.map((w) =>
+        `<div class="surface-elevated p-2.5 flex justify-between text-xs"><span><strong>${w.title}</strong> (${w.type} → ${w.loc})</span><button onclick="deleteCustomWidget('${w.id}')" class="text-rust font-mono">Delete</button></div>`
+      ).join('');
+
+      // Tab F
+      document.getElementById('st-nav-visibility').innerHTML = NAV_ITEMS.map((n) => `
+        <label class="surface-elevated p-3 flex items-center justify-between text-xs font-mono cursor-pointer">
+          <span><i class="fa-solid ${n.icon} text-lime mr-2"></i>${n.label}</span>
+          <input type="checkbox" ${state.navVisible[n.id] !== false ? 'checked' : ''} onchange="toggleNavTab('${n.id}', this.checked)" class="accent-[#BFFF38] w-4 h-4" />
+        </label>
+      `).join('');
+    }
+
+    // Studio Mutators
+    function updateBrand(k, v) { state.brand[k] = v; saveState(); applyVisuals(); }
+    function updateColor(k, v) { state.visual[k] = v; saveState(); applyVisuals(); }
+    function updateVisual(k, v) { state.visual[k] = v; saveState(); applyVisuals(); renderStudioControls(); }
+    function toggleDotGrid() { state.visual.dots = !state.visual.dots; saveState(); applyVisuals(); renderStudioControls(); }
+
+    function applyThemePreset(name) {
+      const presets = {
+        cyber: { bg: '#0D0D0D', card: '#16181B', accent: '#BFFF38', danger: '#E06D5B', text: '#F5F5F3' },
+        chalk: { bg: '#F5F5F3', card: '#FFFFFF', accent: '#2D5A1B', danger: '#B84232', text: '#0D0D0D' },
+        aaa: { bg: '#000000', card: '#0A0A0A', accent: '#FFFF00', danger: '#FF5252', text: '#FFFFFF' },
+        cherry: { bg: '#7A1123', card: '#540B18', accent: '#BFFF38', danger: '#FF8FA3', text: '#FFFFFF' },
+        darkblue: { bg: '#0E2240', card: '#071326', accent: '#BFFF38', danger: '#FF9E8A', text: '#F5F5F3' },
+      };
+      state.visual = { ...state.visual, ...presets[name] };
+      saveState(); applyVisuals(); renderStudioControls(); showToast(`Applied ${name.toUpperCase()} theme`, 'lime');
+    }
+
+    function applyPersona(id) {
+      const p = getAllPersonas().find((x) => x.id === id);
+      if (!p) return;
+      state.personaId = p.id; state.budgetCap = p.budgetCap; state.avoid = [...(p.avoid || [])];
+      if (p.defaultAm) state.amIds = [...p.defaultAm];
+      if (p.defaultPm) state.pmIds = [...p.defaultPm];
+      saveState(); renderAll(); showToast(`Loaded Persona: ${p.name}`, 'lime');
+    }
+
+    function saveCustomPersona(e) {
+      e.preventDefault();
+      const id = 'C' + (state.customPersonas.length + 1);
+      const p = {
+        id, name: document.getElementById('cp-name').value.trim(), age: Number(document.getElementById('cp-age').value) || 20,
+        skin: document.getElementById('cp-skin').value.trim(), hair: document.getElementById('cp-hair').value.trim(),
+        groom: document.getElementById('cp-groom').value.trim(), budgetCap: Number(document.getElementById('cp-budget').value),
+        avoid: document.getElementById('cp-avoid').value.split(',').map((s) => s.trim()).filter(Boolean),
+      };
+      state.customPersonas.unshift(p);
+      applyPersona(id);
+      e.target.reset();
+    }
+
+    function removeAvoidTag(tag) { state.avoid = state.avoid.filter((t) => t !== tag); saveState(); renderAll(); }
+    function addCustomAvoidTag() {
+      const inp = document.getElementById('st-new-avoid-input');
+      const v = inp.value.trim();
+      if (v && !state.avoid.includes(v)) { state.avoid.push(v); inp.value = ''; saveState(); renderAll(); showToast(`Added "${v}" to Avoid List`, 'lime'); }
+    }
+
+    function updateFormulaWeight(k, v) { state.weights[k] = v; saveState(); renderStudioControls(); renderCatalog(); }
+
+    function addCustomIngredientRule(e) {
+      e.preventDefault();
+      const name = document.getElementById('ci-name').value.trim();
+      const risk = document.getElementById('ci-risk').value;
+      const note = document.getElementById('ci-note').value.trim();
+      state.customInci[name.toLowerCase()] = { label: name, type: risk, activeKey: risk === 'active' ? name : undefined, avoidTag: risk === 'irritant' ? name : undefined, score: risk === 'active' ? 10 : risk === 'caution' ? -5 : -12, note };
+      e.target.reset(); saveState(); renderStudioControls(); showToast(`Custom INCI rule "${name}" saved`, 'lime');
+    }
+    function deleteCustomInci(k) { delete state.customInci[k]; saveState(); renderStudioControls(); }
+
+    function addCustomClashRule(e) {
+      e.preventDefault();
+      state.customClashes.unshift({ id: 'cr_' + Date.now(), a: document.getElementById('cc-a').value.trim(), b: document.getElementById('cc-b').value.trim(), severity: document.getElementById('cc-sev').value, msg: document.getElementById('cc-msg').value.trim() });
+      e.target.reset(); saveState(); renderAll(); showToast('Custom clash rule active in U2 & U3', 'lime');
+    }
+    function deleteCustomClash(id) { state.customClashes = state.customClashes.filter((c) => c.id !== id); saveState(); renderAll(); }
+
+    function addCustomProduct(e) {
+      e.preventDefault();
+      const p = {
+        id: 'cp_' + Date.now(), name: document.getElementById('np-name').value.trim(), brand: document.getElementById('np-brand').value.trim(),
+        category: document.getElementById('np-cat').value, mrp: Number(document.getElementById('np-mrp').value), ml: Number(document.getElementById('np-ml').value),
+        scores: { efficacy: 90, safety: 90, value: 88, reviews: 88 }, verdict: 'User-created custom product.',
+        actives: document.getElementById('np-actives').value.split(',').map((s) => s.trim()).filter(Boolean),
+        avoidTags: [], inci: document.getElementById('np-inci').value.trim(),
+        hypeClaim: document.getElementById('np-hype').value.trim() || 'User entry', reality: document.getElementById('np-reality').value.trim() || 'Verified by user.',
+      };
+      state.customProducts.unshift(p);
+      e.target.reset(); saveState(); renderAll(); showToast(`Added "${p.name}" to U1 Catalog`, 'lime');
+    }
+    function deleteCustomProduct(id) { state.customProducts = state.customProducts.filter((p) => p.id !== id); saveState(); renderAll(); }
+
+    function addCustomBadge(e) {
+      e.preventDefault();
+      state.customBadges.push({ id: 'cb_' + Date.now(), name: document.getElementById('nb-name').value.trim(), emoji: document.getElementById('nb-emoji').value.trim(), req: Number(document.getElementById('nb-req').value), desc: document.getElementById('nb-desc').value.trim() });
+      e.target.reset(); saveState(); renderAll(); showToast('Custom badge added to U4', 'lime');
+    }
+    function deleteCustomBadge(id) { state.customBadges = state.customBadges.filter((b) => b.id !== id); saveState(); renderAll(); }
+
+    function toggleAddon(key) { state.addonsEnabled[key] = !state.addonsEnabled[key]; saveState(); renderAll(); showToast(`Add-On ${state.addonsEnabled[key] ? 'Enabled' : 'Disabled'}`, 'lime'); }
+
+    function createCustomWidget(e) {
+      e.preventDefault();
+      const title = document.getElementById('cw-title').value.trim();
+      const type = document.getElementById('cw-type').value;
+      const loc = document.getElementById('cw-loc').value;
+      const init = document.getElementById('cw-init').value.trim();
+      const w = { id: 'cw_' + Date.now(), title, type, loc };
+      if (type === 'checklist') w.items = init.split(',').map((s) => ({ text: s.trim(), done: false })).filter((x) => x.text);
+      else if (type === 'counter') w.count = Number(init) || 0;
+      else if (type === 'goal') { w.current = 0; w.target = Math.max(1, Number(init) || 10); }
+      else w.note = init;
+      state.customWidgets.unshift(w);
+      e.target.reset(); saveState(); renderAll(); showToast(`Deployed widget "${title}"`, 'lime');
+    }
+
+    function toggleNavTab(id, checked) { state.navVisible[id] = checked; saveState(); renderNavigation(); }
+
+    function exportFullSetup() {
+      downloadFile('unsponsored_full_setup.json', JSON.stringify(state, null, 2), 'application/json');
+      showToast('Exported complete custom setup (.JSON)', 'lime');
+    }
+
+    function importFullSetup(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          state = { ...getDefaultState(), ...parsed };
+          saveState(); applyVisuals(); renderAll();
+          showToast('Imported custom setup successfully!', 'lime');
+        } catch (err) {
+          showToast('Invalid JSON setup file', 'rust');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function handleDpdpReset() {
+      const btn = document.getElementById('dpdp-reset-btn');
+      if (!dpdpConfirmStep) {
+        dpdpConfirmStep = true;
+        btn.textContent = '⚠ Click Again to Confirm Complete Data Erasure';
+        setTimeout(() => { dpdpConfirmStep = false; if (btn) btn.innerHTML = '<i class="fa-solid fa-trash-can mr-1.5"></i> Erase All Personal Data & Factory Reset'; }, 4000);
+        return;
+      }
+      localStorage.removeItem(STORAGE_KEY);
+      state = getDefaultState();
+      dpdpConfirmStep = false;
+      applyVisuals(); renderAll(); switchTab('u1');
+      showToast('DPDP Act 2023: All personal data erased & reset.', 'rust');
+    }
+
+    function downloadFile(filename, content, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = filename; a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function showToast(msg, type = 'lime') {
+      const c = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = `${type === 'lime' ? 'pill-safe' : 'pill-danger'} px-4 py-2.5 rounded-xl text-xs font-mono font-bold shadow-xl backdrop-blur-md`;
+      el.style.backgroundColor = 'var(--bg-card)';
+      el.textContent = msg;
+      c.appendChild(el);
+      setTimeout(() => el.remove(), 3000);
+    }
+
+    function renderAll() {
+      updateHeaderStats();
+      renderNavigation();
+      renderCatalog();
+      renderRoutineView();
+      renderBadgesView();
+      renderAddonsHub();
+      renderStudioControls();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      applyVisuals();
+      renderAll();
+      switchTab(state.activeTab || 'u1');
+    });
+  </script>
+</body>
+</html>
